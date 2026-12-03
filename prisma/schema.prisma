@@ -59,6 +59,14 @@ enum EncounterStatus {
   WAITING_REVIEW
   WAITING_PHARMACY
   WAITING_PAYMENT
+  /**
+   * Doctor ordered admission; waiting for a nurse to assign a bed.
+   */
+  WAITING_ADMISSION
+  /**
+   * Patient is in a ward bed (inpatient stay).
+   */
+  ADMITTED
   COMPLETED
   CANCELLED
 }
@@ -125,6 +133,7 @@ enum ClinicalMessageKind {
 enum ClinicalMessageAuthorSide {
   DOCTOR
   LAB
+  NURSE
 }
 
 enum PrescriptionStatus {
@@ -157,6 +166,10 @@ enum InvoiceItemType {
   MEDICINE
   PROCEDURE
   OTHER
+  /**
+   * Inpatient bed-day charge (one line per started 24h).
+   */
+  BED
 }
 
 enum PaymentMethod {
@@ -204,6 +217,39 @@ enum NotificationType {
   PAYMENT_COMPLETED
   REFUND_COMPLETED
   SYSTEM
+  ADMISSION_ORDERED
+  PATIENT_ADMITTED
+  DISCHARGE_ORDERED
+  PATIENT_DISCHARGED
+}
+
+enum BedStatus {
+  AVAILABLE
+  OCCUPIED
+  CLEANING
+  MAINTENANCE
+}
+
+enum AdmissionStatus {
+  /**
+   * Doctor ordered admission; no bed yet.
+   */
+  PENDING_BED
+  ADMITTED
+  /**
+   * Doctor ordered discharge; waiting for the bill to be settled.
+   */
+  DISCHARGE_PENDING
+  DISCHARGED
+  CANCELLED
+}
+
+enum DischargeType {
+  HOME
+  REFERRED
+  AGAINST_ADVICE
+  DIED
+  ABSCONDED
 }
 
 enum PreviousDeliveryMode {
@@ -374,6 +420,12 @@ model User {
   deliverySummaries     DeliverySummary[]      @relation("DeliverySummaryRecorder")
   familyPlanningRecords FamilyPlanningRecord[] @relation("FamilyPlanningRecorder")
   clinicalMessages      ClinicalMessage[]      @relation("ClinicalMessageAuthor")
+  orderedAdmissions     Admission[]            @relation("AdmissionOrderedBy")
+  attendingAdmissions   Admission[]            @relation("AdmissionAttendingDoctor")
+  bedAssignments        Admission[]            @relation("AdmissionAdmittedBy")
+  dischargeOrders       Admission[]            @relation("AdmissionDischargeOrderedBy")
+  completedDischarges   Admission[]            @relation("AdmissionDischargedBy")
+  inpatientObservations InpatientObservation[] @relation("InpatientObservationRecorder")
   createdAt             DateTime               @default(now()) @map("created_at")
   updatedAt             DateTime               @updatedAt @map("updated_at")
   deletedAt             DateTime?              @map("deleted_at")
@@ -406,6 +458,7 @@ model Facility {
   active      Boolean      @default(true)
   departments Department[]
   encounters  Encounter[]
+  wards       Ward[]
   createdAt   DateTime     @default(now()) @map("created_at")
   updatedAt   DateTime     @updatedAt @map("updated_at")
   deletedAt   DateTime?    @map("deleted_at")
@@ -481,6 +534,7 @@ model Patient {
   ancVisits             AncVisit[]
   familyPlanningRecords FamilyPlanningRecord[]
   clinicalMessages      ClinicalMessage[]
+  admissions            Admission[]
   createdAt             DateTime               @default(now()) @map("created_at")
   updatedAt             DateTime               @updatedAt @map("updated_at")
   deletedAt             DateTime?              @map("deleted_at")
@@ -535,6 +589,7 @@ model Encounter {
   deliverySummary       DeliverySummary?
   familyPlanningRecords FamilyPlanningRecord[]
   clinicalMessages      ClinicalMessage[]
+  admission             Admission?
   createdAt             DateTime               @default(now()) @map("created_at")
   updatedAt             DateTime               @updatedAt @map("updated_at")
   deletedAt             DateTime?              @map("deleted_at")
@@ -1272,6 +1327,9 @@ model LaborAdmission {
   diastolic             Int?
   pulseRate             Int?                   @map("pulse_rate")
   temperatureC          Decimal?               @map("temperature_c") @db.Decimal(4, 1)
+  /// Labor follow-up chart header: Hgb (g/dL) and working diagnosis.
+  hemoglobinGdl         Decimal?               @map("hemoglobin_g_dl") @db.Decimal(4, 1)
+  diagnosis             String?
   recordedById          String                 @map("recorded_by_id") @db.Uuid
   encounter             Encounter              @relation(fields: [encounterId], references: [id])
   recordedBy            User                   @relation("LaborAdmissionRecorder", fields: [recordedById], references: [id])
@@ -1298,6 +1356,13 @@ model LaborMonitoringEntry {
   pulseRate              Int?           @map("pulse_rate")
   urineOutputMl          Int?           @map("urine_output_ml")
   medicationNote         String?        @map("medication_note")
+  /// Labor follow-up chart columns (paper form).
+  respiratoryRate        Int?           @map("respiratory_rate")
+  temperatureC           Decimal?       @map("temperature_c") @db.Decimal(4, 1)
+  cervicalEffacementPct  Int?           @map("cervical_effacement_pct")
+  /// Fetal station, e.g. -3 .. +3.
+  station                String?
+  remark                 String?
   recordedById           String         @map("recorded_by_id") @db.Uuid
   laborAdmission         LaborAdmission @relation(fields: [laborAdmissionId], references: [id], onDelete: Cascade)
   recordedBy             User           @relation("LaborMonitoringRecorder", fields: [recordedById], references: [id])
@@ -1391,4 +1456,116 @@ model FamilyPlanningRecord {
   @@index([patientId, createdAt])
   @@index([encounterId])
   @@map("family_planning_records")
+}
+
+/// Inpatient ward with a per-day bed price.
+model Ward {
+  id                  String      @id @default(uuid()) @db.Uuid
+  facilityId          String      @map("facility_id") @db.Uuid
+  code                String
+  name                String
+  /// Price charged per started 24h in a bed of this ward.
+  dailyRateCents      Int         @map("daily_rate_cents")
+  active              Boolean     @default(true)
+  facility            Facility    @relation(fields: [facilityId], references: [id])
+  beds                Bed[]
+  admissions          Admission[] @relation("AdmissionWard")
+  requestedAdmissions Admission[] @relation("AdmissionRequestedWard")
+  createdAt           DateTime    @default(now()) @map("created_at")
+  updatedAt           DateTime    @updatedAt @map("updated_at")
+  deletedAt           DateTime?   @map("deleted_at")
+
+  @@unique([facilityId, code])
+  @@map("wards")
+}
+
+model Bed {
+  id         String      @id @default(uuid()) @db.Uuid
+  wardId     String      @map("ward_id") @db.Uuid
+  code       String
+  status     BedStatus   @default(AVAILABLE)
+  active     Boolean     @default(true)
+  notes      String?
+  ward       Ward        @relation(fields: [wardId], references: [id])
+  admissions Admission[]
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+  deletedAt  DateTime?   @map("deleted_at")
+
+  @@unique([wardId, code])
+  @@index([status])
+  @@map("beds")
+}
+
+/// Inpatient stay. Rides on the admitting encounter; its invoice is the running bill.
+model Admission {
+  id                    String                 @id @default(uuid()) @db.Uuid
+  admissionNumber       String                 @unique @map("admission_number")
+  encounterId           String                 @unique @map("encounter_id") @db.Uuid
+  patientId             String                 @map("patient_id") @db.Uuid
+  status                AdmissionStatus        @default(PENDING_BED)
+  orderedById           String                 @map("ordered_by_id") @db.Uuid
+  orderedAt             DateTime               @default(now()) @map("ordered_at")
+  admitReason           String                 @map("admit_reason")
+  admittingDiagnosis    String?                @map("admitting_diagnosis")
+  requestedWardId       String?                @map("requested_ward_id") @db.Uuid
+  attendingDoctorId     String                 @map("attending_doctor_id") @db.Uuid
+  wardId                String?                @map("ward_id") @db.Uuid
+  bedId                 String?                @map("bed_id") @db.Uuid
+  admittedById          String?                @map("admitted_by_id") @db.Uuid
+  admittedAt            DateTime?              @map("admitted_at")
+  dischargeOrderedById  String?                @map("discharge_ordered_by_id") @db.Uuid
+  dischargeOrderedAt    DateTime?              @map("discharge_ordered_at")
+  dischargeType         DischargeType?         @map("discharge_type")
+  dischargeDiagnosis    String?                @map("discharge_diagnosis")
+  dischargeSummary      String?                @map("discharge_summary")
+  conditionAtDischarge  String?                @map("condition_at_discharge")
+  dischargeInstructions String?                @map("discharge_instructions")
+  followUpPlan          String?                @map("follow_up_plan")
+  dischargedById        String?                @map("discharged_by_id") @db.Uuid
+  dischargedAt          DateTime?              @map("discharged_at")
+  cancelReason          String?                @map("cancel_reason")
+  encounter             Encounter              @relation(fields: [encounterId], references: [id])
+  patient               Patient                @relation(fields: [patientId], references: [id])
+  orderedBy             User                   @relation("AdmissionOrderedBy", fields: [orderedById], references: [id])
+  attendingDoctor       User                   @relation("AdmissionAttendingDoctor", fields: [attendingDoctorId], references: [id])
+  requestedWard         Ward?                  @relation("AdmissionRequestedWard", fields: [requestedWardId], references: [id])
+  ward                  Ward?                  @relation("AdmissionWard", fields: [wardId], references: [id])
+  bed                   Bed?                   @relation(fields: [bedId], references: [id])
+  admittedBy            User?                  @relation("AdmissionAdmittedBy", fields: [admittedById], references: [id])
+  dischargeOrderedBy    User?                  @relation("AdmissionDischargeOrderedBy", fields: [dischargeOrderedById], references: [id])
+  dischargedBy          User?                  @relation("AdmissionDischargedBy", fields: [dischargedById], references: [id])
+  observations          InpatientObservation[]
+  createdAt             DateTime               @default(now()) @map("created_at")
+  updatedAt             DateTime               @updatedAt @map("updated_at")
+
+  @@index([status, wardId])
+  @@index([patientId, status])
+  @@index([admittedAt])
+  @@index([dischargedAt])
+  @@map("admissions")
+}
+
+/// One vitals / nursing observation round during an inpatient stay.
+model InpatientObservation {
+  id              String    @id @default(uuid()) @db.Uuid
+  admissionId     String    @map("admission_id") @db.Uuid
+  recordedById    String    @map("recorded_by_id") @db.Uuid
+  recordedAt      DateTime  @default(now()) @map("recorded_at")
+  temperatureC    Decimal?  @map("temperature_c") @db.Decimal(4, 1)
+  pulse           Int?
+  respiratoryRate Int?      @map("respiratory_rate")
+  bpSystolic      Int?      @map("bp_systolic")
+  bpDiastolic     Int?      @map("bp_diastolic")
+  spo2            Int?
+  painScore       Int?      @map("pain_score")
+  intakeMl        Int?      @map("intake_ml")
+  outputMl        Int?      @map("output_ml")
+  note            String?
+  admission       Admission @relation(fields: [admissionId], references: [id])
+  recordedBy      User      @relation("InpatientObservationRecorder", fields: [recordedById], references: [id])
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@index([admissionId, recordedAt])
+  @@map("inpatient_observations")
 }

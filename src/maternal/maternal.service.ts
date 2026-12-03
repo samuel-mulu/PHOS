@@ -242,7 +242,12 @@ export class MaternalService {
     return this.prisma.laborAdmission.findFirst({
       where: { encounterId, deletedAt: null },
       include: {
-        monitoringEntries: { orderBy: { recordedAt: "asc" } },
+        monitoringEntries: {
+          orderBy: { recordedAt: "asc" },
+          include: {
+            recordedBy: { select: { id: true, firstName: true, lastName: true } },
+          },
+        },
       },
     });
   }

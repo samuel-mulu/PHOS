@@ -13,7 +13,18 @@ import {
   invoiceDueNow,
   invoiceStatusFor,
 } from "../common/domain/finance";
+import { InvoiceItemType } from "../generated/prisma/client";
 import { CreateInvoiceDto } from "./dto/billing.dto";
+
+/** One charge line added to a visit's running invoice. */
+export interface ChargeLine {
+  type: InvoiceItemType;
+  description: string;
+  sourceId?: string;
+  quantity: number;
+  unitPriceCents: number;
+}
+
 @Injectable()
 export class BillingService {
   constructor(
@@ -21,7 +32,16 @@ export class BillingService {
     private readonly audit: AuditService,
     private readonly notifications: NotificationsService,
   ) {}
-  async create(encounterId: string, dto: CreateInvoiceDto, actorId: string) {
+  /**
+   * @param opts.internal server-side callers (inpatient bed days) may add
+   *   line types other than PROCEDURE / OTHER.
+   */
+  async create(
+    encounterId: string,
+    dto: CreateInvoiceDto,
+    actorId: string,
+    opts: { internal?: boolean } = {},
+  ) {
     const encounter = await this.prisma.encounter.findFirst({
       where: { id: encounterId, deletedAt: null },
     });
@@ -32,6 +52,7 @@ export class BillingService {
     if (existing)
       throw new ConflictException("Encounter already has an invoice");
     if (
+      !opts.internal &&
       dto.additionalItems.some(
         (item) => !["PROCEDURE", "OTHER"].includes(item.type),
       )
@@ -265,12 +286,45 @@ export class BillingService {
     amountCents: number,
     actorId: string,
     sourceId?: string,
+    opts: { type?: InvoiceItemType; quantity?: number } = {},
   ) {
-    const trimmed = description.trim();
-    if (!trimmed)
-      throw new BadRequestException("Service description is required");
-    if (!Number.isInteger(amountCents) || amountCents < 1)
-      throw new BadRequestException("Amount must be at least 1 cent");
+    return this.addLinesAndEnsurePayable(
+      encounterId,
+      [
+        {
+          type: opts.type ?? "OTHER",
+          description,
+          sourceId,
+          quantity: opts.quantity ?? 1,
+          unitPriceCents: amountCents,
+        },
+      ],
+      actorId,
+    );
+  }
+
+  /**
+   * Append one or more charge lines to the visit's invoice (creating and
+   * issuing it when missing) and recalculate totals. The invoice row is
+   * locked so concurrent charges (e.g. bed-day posting) never lose a line.
+   */
+  async addLinesAndEnsurePayable(
+    encounterId: string,
+    lines: ChargeLine[],
+    actorId: string,
+  ) {
+    if (lines.length === 0)
+      throw new BadRequestException("Nothing to charge");
+    const clean = lines.map((line) => {
+      const description = line.description.trim();
+      if (!description)
+        throw new BadRequestException("Service description is required");
+      if (!Number.isInteger(line.unitPriceCents) || line.unitPriceCents < 1)
+        throw new BadRequestException("Amount must be at least 1 cent");
+      if (!Number.isInteger(line.quantity) || line.quantity < 1)
+        throw new BadRequestException("Quantity must be at least 1");
+      return { ...line, description };
+    });
 
     const encounter = await this.prisma.encounter.findFirst({
       where: { id: encounterId, deletedAt: null },
@@ -279,7 +333,6 @@ export class BillingService {
 
     const existing = await this.prisma.invoice.findUnique({
       where: { encounterId },
-      include: { items: true },
     });
 
     if (existing?.status === "VOID")
@@ -289,34 +342,29 @@ export class BillingService {
     if (!existing) {
       const created = await this.create(
         encounterId,
-        {
-          additionalItems: [
-            {
-              type: "OTHER",
-              description: trimmed,
-              sourceId,
-              quantity: 1,
-              unitPriceCents: amountCents,
-            },
-          ],
-          discountCents: 0,
-        },
+        { additionalItems: clean, discountCents: 0 },
         actorId,
+        { internal: true },
       );
       return this.issue(created.id, actorId);
     }
 
     return this.prisma.$transaction(async (tx) => {
-      await tx.invoiceItem.create({
-        data: {
+      await tx.$queryRaw`SELECT id FROM invoices WHERE id = ${existing.id}::uuid FOR UPDATE`;
+      const locked = await tx.invoice.findUniqueOrThrow({
+        where: { id: existing.id },
+      });
+
+      await tx.invoiceItem.createMany({
+        data: clean.map((line) => ({
           invoiceId: existing.id,
-          type: "OTHER",
-          description: trimmed,
-          sourceId,
-          quantity: 1,
-          unitPriceCents: amountCents,
-          totalCents: amountCents,
-        },
+          type: line.type,
+          description: line.description,
+          sourceId: line.sourceId,
+          quantity: line.quantity,
+          unitPriceCents: line.unitPriceCents,
+          totalCents: line.quantity * line.unitPriceCents,
+        })),
       });
 
       const items = await tx.invoiceItem.findMany({
@@ -324,20 +372,20 @@ export class BillingService {
       });
       let totals: { subtotalCents: number; totalCents: number };
       try {
-        totals = calculateInvoiceTotals(items, existing.discountCents);
+        totals = calculateInvoiceTotals(items, locked.discountCents);
       } catch {
         throw new BadRequestException("Discount cannot exceed subtotal");
       }
 
-      if (totals.totalCents < existing.paidCents)
+      if (totals.totalCents < locked.paidCents)
         throw new ConflictException(
           "New total would be less than amount already paid",
         );
 
       const nextStatus = invoiceStatusFor({
         totalCents: totals.totalCents,
-        paidCents: existing.paidCents,
-        waivedCents: existing.waivedCents,
+        paidCents: locked.paidCents,
+        waivedCents: locked.waivedCents,
       });
 
       const invoice = await tx.invoice.update({
@@ -346,7 +394,7 @@ export class BillingService {
           subtotalCents: totals.subtotalCents,
           totalCents: totals.totalCents,
           status: nextStatus,
-          issuedAt: existing.issuedAt ?? new Date(),
+          issuedAt: locked.issuedAt ?? new Date(),
         },
         include: {
           patient: true,
@@ -362,7 +410,14 @@ export class BillingService {
           action: "invoice.charge_added",
           entityType: "Invoice",
           entityId: existing.id,
-          newValues: { description: trimmed, amountCents },
+          newValues: {
+            lines: clean.map((l) => ({
+              type: l.type,
+              description: l.description,
+              quantity: l.quantity,
+              unitPriceCents: l.unitPriceCents,
+            })),
+          },
         },
         tx,
       );

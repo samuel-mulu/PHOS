@@ -1,4 +1,8 @@
 import {
+  INPATIENT_ORDER_BLOCKED,
+  isInpatientStatus,
+} from "../encounters/encounter-state";
+import {
   BadRequestException,
   ConflictException,
   Injectable,
@@ -36,6 +40,8 @@ export class PrescriptionsService {
       throw new ConflictException(
         "Prescription requires an active draft consultation you own",
       );
+    if (isInpatientStatus(consultation.encounter.status))
+      throw new ConflictException(INPATIENT_ORDER_BLOCKED);
     const doctorId = consultation.doctorId;
     const medicineIds = [...new Set(dto.items.map((item) => item.medicineId))];
     const count = await this.prisma.medicine.count({

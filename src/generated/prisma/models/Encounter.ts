@@ -354,6 +354,7 @@ export type EncounterWhereInput = {
   deliverySummary?: Prisma.XOR<Prisma.DeliverySummaryNullableScalarRelationFilter, Prisma.DeliverySummaryWhereInput> | null
   familyPlanningRecords?: Prisma.FamilyPlanningRecordListRelationFilter
   clinicalMessages?: Prisma.ClinicalMessageListRelationFilter
+  admission?: Prisma.XOR<Prisma.AdmissionNullableScalarRelationFilter, Prisma.AdmissionWhereInput> | null
 }
 
 export type EncounterOrderByWithRelationInput = {
@@ -395,6 +396,7 @@ export type EncounterOrderByWithRelationInput = {
   deliverySummary?: Prisma.DeliverySummaryOrderByWithRelationInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordOrderByRelationAggregateInput
   clinicalMessages?: Prisma.ClinicalMessageOrderByRelationAggregateInput
+  admission?: Prisma.AdmissionOrderByWithRelationInput
 }
 
 export type EncounterWhereUniqueInput = Prisma.AtLeast<{
@@ -439,6 +441,7 @@ export type EncounterWhereUniqueInput = Prisma.AtLeast<{
   deliverySummary?: Prisma.XOR<Prisma.DeliverySummaryNullableScalarRelationFilter, Prisma.DeliverySummaryWhereInput> | null
   familyPlanningRecords?: Prisma.FamilyPlanningRecordListRelationFilter
   clinicalMessages?: Prisma.ClinicalMessageListRelationFilter
+  admission?: Prisma.XOR<Prisma.AdmissionNullableScalarRelationFilter, Prisma.AdmissionWhereInput> | null
 }, "id" | "encounterNumber">
 
 export type EncounterOrderByWithAggregationInput = {
@@ -528,6 +531,7 @@ export type EncounterCreateInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateInput = {
@@ -563,6 +567,7 @@ export type EncounterUncheckedCreateInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUpdateInput = {
@@ -598,6 +603,7 @@ export type EncounterUpdateInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateInput = {
@@ -633,6 +639,7 @@ export type EncounterUncheckedUpdateInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateManyInput = {
@@ -1237,6 +1244,20 @@ export type EncounterUpdateOneWithoutFamilyPlanningRecordsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EncounterUpdateToOneWithWhereWithoutFamilyPlanningRecordsInput, Prisma.EncounterUpdateWithoutFamilyPlanningRecordsInput>, Prisma.EncounterUncheckedUpdateWithoutFamilyPlanningRecordsInput>
 }
 
+export type EncounterCreateNestedOneWithoutAdmissionInput = {
+  create?: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutAdmissionInput
+  connect?: Prisma.EncounterWhereUniqueInput
+}
+
+export type EncounterUpdateOneRequiredWithoutAdmissionNestedInput = {
+  create?: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+  connectOrCreate?: Prisma.EncounterCreateOrConnectWithoutAdmissionInput
+  upsert?: Prisma.EncounterUpsertWithoutAdmissionInput
+  connect?: Prisma.EncounterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EncounterUpdateToOneWithWhereWithoutAdmissionInput, Prisma.EncounterUpdateWithoutAdmissionInput>, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
+}
+
 export type EncounterCreateWithoutCreatedByInput = {
   id?: string
   encounterNumber: string
@@ -1269,6 +1290,7 @@ export type EncounterCreateWithoutCreatedByInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutCreatedByInput = {
@@ -1303,6 +1325,7 @@ export type EncounterUncheckedCreateWithoutCreatedByInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutCreatedByInput = {
@@ -1347,6 +1370,7 @@ export type EncounterCreateWithoutAssignedDoctorInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutAssignedDoctorInput = {
@@ -1381,6 +1405,7 @@ export type EncounterUncheckedCreateWithoutAssignedDoctorInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutAssignedDoctorInput = {
@@ -1483,6 +1508,7 @@ export type EncounterCreateWithoutFacilityInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutFacilityInput = {
@@ -1517,6 +1543,7 @@ export type EncounterUncheckedCreateWithoutFacilityInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutFacilityInput = {
@@ -1577,6 +1604,7 @@ export type EncounterCreateWithoutDepartmentInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutDepartmentInput = {
@@ -1611,6 +1639,7 @@ export type EncounterUncheckedCreateWithoutDepartmentInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutDepartmentInput = {
@@ -1671,6 +1700,7 @@ export type EncounterCreateWithoutServiceInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutServiceInput = {
@@ -1705,6 +1735,7 @@ export type EncounterUncheckedCreateWithoutServiceInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutServiceInput = {
@@ -1765,6 +1796,7 @@ export type EncounterCreateWithoutPatientInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutPatientInput = {
@@ -1799,6 +1831,7 @@ export type EncounterUncheckedCreateWithoutPatientInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutPatientInput = {
@@ -1859,6 +1892,7 @@ export type EncounterCreateWithoutAppointmentInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutAppointmentInput = {
@@ -1893,6 +1927,7 @@ export type EncounterUncheckedCreateWithoutAppointmentInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutAppointmentInput = {
@@ -1943,6 +1978,7 @@ export type EncounterUpdateWithoutAppointmentInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutAppointmentInput = {
@@ -1977,6 +2013,7 @@ export type EncounterUncheckedUpdateWithoutAppointmentInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutQueueEntriesInput = {
@@ -2011,6 +2048,7 @@ export type EncounterCreateWithoutQueueEntriesInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutQueueEntriesInput = {
@@ -2045,6 +2083,7 @@ export type EncounterUncheckedCreateWithoutQueueEntriesInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutQueueEntriesInput = {
@@ -2095,6 +2134,7 @@ export type EncounterUpdateWithoutQueueEntriesInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutQueueEntriesInput = {
@@ -2129,6 +2169,7 @@ export type EncounterUncheckedUpdateWithoutQueueEntriesInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutTriageInput = {
@@ -2163,6 +2204,7 @@ export type EncounterCreateWithoutTriageInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutTriageInput = {
@@ -2197,6 +2239,7 @@ export type EncounterUncheckedCreateWithoutTriageInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutTriageInput = {
@@ -2247,6 +2290,7 @@ export type EncounterUpdateWithoutTriageInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutTriageInput = {
@@ -2281,6 +2325,7 @@ export type EncounterUncheckedUpdateWithoutTriageInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutConsultationInput = {
@@ -2315,6 +2360,7 @@ export type EncounterCreateWithoutConsultationInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutConsultationInput = {
@@ -2349,6 +2395,7 @@ export type EncounterUncheckedCreateWithoutConsultationInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutConsultationInput = {
@@ -2399,6 +2446,7 @@ export type EncounterUpdateWithoutConsultationInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutConsultationInput = {
@@ -2433,6 +2481,7 @@ export type EncounterUncheckedUpdateWithoutConsultationInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutLabOrdersInput = {
@@ -2467,6 +2516,7 @@ export type EncounterCreateWithoutLabOrdersInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutLabOrdersInput = {
@@ -2501,6 +2551,7 @@ export type EncounterUncheckedCreateWithoutLabOrdersInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutLabOrdersInput = {
@@ -2551,6 +2602,7 @@ export type EncounterUpdateWithoutLabOrdersInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutLabOrdersInput = {
@@ -2585,6 +2637,7 @@ export type EncounterUncheckedUpdateWithoutLabOrdersInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutClinicalMessagesInput = {
@@ -2619,6 +2672,7 @@ export type EncounterCreateWithoutClinicalMessagesInput = {
   laborAdmission?: Prisma.LaborAdmissionCreateNestedOneWithoutEncounterInput
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutClinicalMessagesInput = {
@@ -2653,6 +2707,7 @@ export type EncounterUncheckedCreateWithoutClinicalMessagesInput = {
   laborAdmission?: Prisma.LaborAdmissionUncheckedCreateNestedOneWithoutEncounterInput
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutClinicalMessagesInput = {
@@ -2703,6 +2758,7 @@ export type EncounterUpdateWithoutClinicalMessagesInput = {
   laborAdmission?: Prisma.LaborAdmissionUpdateOneWithoutEncounterNestedInput
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutClinicalMessagesInput = {
@@ -2737,6 +2793,7 @@ export type EncounterUncheckedUpdateWithoutClinicalMessagesInput = {
   laborAdmission?: Prisma.LaborAdmissionUncheckedUpdateOneWithoutEncounterNestedInput
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutPrescriptionsInput = {
@@ -2771,6 +2828,7 @@ export type EncounterCreateWithoutPrescriptionsInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutPrescriptionsInput = {
@@ -2805,6 +2863,7 @@ export type EncounterUncheckedCreateWithoutPrescriptionsInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutPrescriptionsInput = {
@@ -2855,6 +2914,7 @@ export type EncounterUpdateWithoutPrescriptionsInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutPrescriptionsInput = {
@@ -2889,6 +2949,7 @@ export type EncounterUncheckedUpdateWithoutPrescriptionsInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutInvoiceInput = {
@@ -2923,6 +2984,7 @@ export type EncounterCreateWithoutInvoiceInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutInvoiceInput = {
@@ -2957,6 +3019,7 @@ export type EncounterUncheckedCreateWithoutInvoiceInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutInvoiceInput = {
@@ -3007,6 +3070,7 @@ export type EncounterUpdateWithoutInvoiceInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutInvoiceInput = {
@@ -3041,6 +3105,7 @@ export type EncounterUncheckedUpdateWithoutInvoiceInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutAncVisitsInput = {
@@ -3075,6 +3140,7 @@ export type EncounterCreateWithoutAncVisitsInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutAncVisitsInput = {
@@ -3109,6 +3175,7 @@ export type EncounterUncheckedCreateWithoutAncVisitsInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutAncVisitsInput = {
@@ -3159,6 +3226,7 @@ export type EncounterUpdateWithoutAncVisitsInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutAncVisitsInput = {
@@ -3193,6 +3261,7 @@ export type EncounterUncheckedUpdateWithoutAncVisitsInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutLaborAdmissionInput = {
@@ -3227,6 +3296,7 @@ export type EncounterCreateWithoutLaborAdmissionInput = {
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutLaborAdmissionInput = {
@@ -3261,6 +3331,7 @@ export type EncounterUncheckedCreateWithoutLaborAdmissionInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutLaborAdmissionInput = {
@@ -3311,6 +3382,7 @@ export type EncounterUpdateWithoutLaborAdmissionInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutLaborAdmissionInput = {
@@ -3345,6 +3417,7 @@ export type EncounterUncheckedUpdateWithoutLaborAdmissionInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutDeliverySummaryInput = {
@@ -3379,6 +3452,7 @@ export type EncounterCreateWithoutDeliverySummaryInput = {
   laborAdmission?: Prisma.LaborAdmissionCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutDeliverySummaryInput = {
@@ -3413,6 +3487,7 @@ export type EncounterUncheckedCreateWithoutDeliverySummaryInput = {
   laborAdmission?: Prisma.LaborAdmissionUncheckedCreateNestedOneWithoutEncounterInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutDeliverySummaryInput = {
@@ -3463,6 +3538,7 @@ export type EncounterUpdateWithoutDeliverySummaryInput = {
   laborAdmission?: Prisma.LaborAdmissionUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutDeliverySummaryInput = {
@@ -3497,6 +3573,7 @@ export type EncounterUncheckedUpdateWithoutDeliverySummaryInput = {
   laborAdmission?: Prisma.LaborAdmissionUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterCreateWithoutFamilyPlanningRecordsInput = {
@@ -3531,6 +3608,7 @@ export type EncounterCreateWithoutFamilyPlanningRecordsInput = {
   laborAdmission?: Prisma.LaborAdmissionCreateNestedOneWithoutEncounterInput
   deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterUncheckedCreateWithoutFamilyPlanningRecordsInput = {
@@ -3565,6 +3643,7 @@ export type EncounterUncheckedCreateWithoutFamilyPlanningRecordsInput = {
   laborAdmission?: Prisma.LaborAdmissionUncheckedCreateNestedOneWithoutEncounterInput
   deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+  admission?: Prisma.AdmissionUncheckedCreateNestedOneWithoutEncounterInput
 }
 
 export type EncounterCreateOrConnectWithoutFamilyPlanningRecordsInput = {
@@ -3615,6 +3694,7 @@ export type EncounterUpdateWithoutFamilyPlanningRecordsInput = {
   laborAdmission?: Prisma.LaborAdmissionUpdateOneWithoutEncounterNestedInput
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutFamilyPlanningRecordsInput = {
@@ -3648,6 +3728,163 @@ export type EncounterUncheckedUpdateWithoutFamilyPlanningRecordsInput = {
   ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutEncounterNestedInput
   laborAdmission?: Prisma.LaborAdmissionUncheckedUpdateOneWithoutEncounterNestedInput
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+}
+
+export type EncounterCreateWithoutAdmissionInput = {
+  id?: string
+  encounterNumber: string
+  visitNumber?: number
+  type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
+  priority?: $Enums.EncounterPriority
+  reason?: string | null
+  startedAt?: Date | string
+  closedAt?: Date | string | null
+  paymentReturnStation?: $Enums.QueueStation | null
+  nurseReferralActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  patient: Prisma.PatientCreateNestedOneWithoutEncountersInput
+  facility: Prisma.FacilityCreateNestedOneWithoutEncountersInput
+  department: Prisma.DepartmentCreateNestedOneWithoutEncountersInput
+  service?: Prisma.ServiceCreateNestedOneWithoutEncountersInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedEncountersInput
+  assignedDoctor?: Prisma.UserCreateNestedOneWithoutAssignedEncountersInput
+  queueEntries?: Prisma.QueueEntryCreateNestedManyWithoutEncounterInput
+  triage?: Prisma.TriageCreateNestedOneWithoutEncounterInput
+  consultation?: Prisma.ConsultationCreateNestedOneWithoutEncounterInput
+  labOrders?: Prisma.LabOrderCreateNestedManyWithoutEncounterInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutEncounterInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutEncounterInput
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutEncounterInput
+  ancVisits?: Prisma.AncVisitCreateNestedManyWithoutEncounterInput
+  laborAdmission?: Prisma.LaborAdmissionCreateNestedOneWithoutEncounterInput
+  deliverySummary?: Prisma.DeliverySummaryCreateNestedOneWithoutEncounterInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutEncounterInput
+  clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutEncounterInput
+}
+
+export type EncounterUncheckedCreateWithoutAdmissionInput = {
+  id?: string
+  encounterNumber: string
+  visitNumber?: number
+  patientId: string
+  facilityId: string
+  departmentId: string
+  serviceId?: string | null
+  type?: $Enums.EncounterType
+  status?: $Enums.EncounterStatus
+  priority?: $Enums.EncounterPriority
+  reason?: string | null
+  startedAt?: Date | string
+  closedAt?: Date | string | null
+  createdById: string
+  assignedDoctorId?: string | null
+  paymentReturnStation?: $Enums.QueueStation | null
+  nurseReferralActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  queueEntries?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutEncounterInput
+  triage?: Prisma.TriageUncheckedCreateNestedOneWithoutEncounterInput
+  consultation?: Prisma.ConsultationUncheckedCreateNestedOneWithoutEncounterInput
+  labOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutEncounterInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutEncounterInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutEncounterInput
+  appointment?: Prisma.AppointmentUncheckedCreateNestedOneWithoutEncounterInput
+  ancVisits?: Prisma.AncVisitUncheckedCreateNestedManyWithoutEncounterInput
+  laborAdmission?: Prisma.LaborAdmissionUncheckedCreateNestedOneWithoutEncounterInput
+  deliverySummary?: Prisma.DeliverySummaryUncheckedCreateNestedOneWithoutEncounterInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutEncounterInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutEncounterInput
+}
+
+export type EncounterCreateOrConnectWithoutAdmissionInput = {
+  where: Prisma.EncounterWhereUniqueInput
+  create: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+}
+
+export type EncounterUpsertWithoutAdmissionInput = {
+  update: Prisma.XOR<Prisma.EncounterUpdateWithoutAdmissionInput, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
+  create: Prisma.XOR<Prisma.EncounterCreateWithoutAdmissionInput, Prisma.EncounterUncheckedCreateWithoutAdmissionInput>
+  where?: Prisma.EncounterWhereInput
+}
+
+export type EncounterUpdateToOneWithWhereWithoutAdmissionInput = {
+  where?: Prisma.EncounterWhereInput
+  data: Prisma.XOR<Prisma.EncounterUpdateWithoutAdmissionInput, Prisma.EncounterUncheckedUpdateWithoutAdmissionInput>
+}
+
+export type EncounterUpdateWithoutAdmissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  encounterNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  visitNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  priority?: Prisma.EnumEncounterPriorityFieldUpdateOperationsInput | $Enums.EncounterPriority
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentReturnStation?: Prisma.NullableEnumQueueStationFieldUpdateOperationsInput | $Enums.QueueStation | null
+  nurseReferralActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  patient?: Prisma.PatientUpdateOneRequiredWithoutEncountersNestedInput
+  facility?: Prisma.FacilityUpdateOneRequiredWithoutEncountersNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutEncountersNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutEncountersNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedEncountersNestedInput
+  assignedDoctor?: Prisma.UserUpdateOneWithoutAssignedEncountersNestedInput
+  queueEntries?: Prisma.QueueEntryUpdateManyWithoutEncounterNestedInput
+  triage?: Prisma.TriageUpdateOneWithoutEncounterNestedInput
+  consultation?: Prisma.ConsultationUpdateOneWithoutEncounterNestedInput
+  labOrders?: Prisma.LabOrderUpdateManyWithoutEncounterNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutEncounterNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutEncounterNestedInput
+  appointment?: Prisma.AppointmentUpdateOneWithoutEncounterNestedInput
+  ancVisits?: Prisma.AncVisitUpdateManyWithoutEncounterNestedInput
+  laborAdmission?: Prisma.LaborAdmissionUpdateOneWithoutEncounterNestedInput
+  deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+}
+
+export type EncounterUncheckedUpdateWithoutAdmissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  encounterNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  visitNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  facilityId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEncounterTypeFieldUpdateOperationsInput | $Enums.EncounterType
+  status?: Prisma.EnumEncounterStatusFieldUpdateOperationsInput | $Enums.EncounterStatus
+  priority?: Prisma.EnumEncounterPriorityFieldUpdateOperationsInput | $Enums.EncounterPriority
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDoctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentReturnStation?: Prisma.NullableEnumQueueStationFieldUpdateOperationsInput | $Enums.QueueStation | null
+  nurseReferralActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  queueEntries?: Prisma.QueueEntryUncheckedUpdateManyWithoutEncounterNestedInput
+  triage?: Prisma.TriageUncheckedUpdateOneWithoutEncounterNestedInput
+  consultation?: Prisma.ConsultationUncheckedUpdateOneWithoutEncounterNestedInput
+  labOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutEncounterNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutEncounterNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutEncounterNestedInput
+  appointment?: Prisma.AppointmentUncheckedUpdateOneWithoutEncounterNestedInput
+  ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutEncounterNestedInput
+  laborAdmission?: Prisma.LaborAdmissionUncheckedUpdateOneWithoutEncounterNestedInput
+  deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
 }
 
@@ -3727,6 +3964,7 @@ export type EncounterUpdateWithoutCreatedByInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutCreatedByInput = {
@@ -3761,6 +3999,7 @@ export type EncounterUncheckedUpdateWithoutCreatedByInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutCreatedByInput = {
@@ -3817,6 +4056,7 @@ export type EncounterUpdateWithoutAssignedDoctorInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutAssignedDoctorInput = {
@@ -3851,6 +4091,7 @@ export type EncounterUncheckedUpdateWithoutAssignedDoctorInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutAssignedDoctorInput = {
@@ -3929,6 +4170,7 @@ export type EncounterUpdateWithoutFacilityInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutFacilityInput = {
@@ -3963,6 +4205,7 @@ export type EncounterUncheckedUpdateWithoutFacilityInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutFacilityInput = {
@@ -4041,6 +4284,7 @@ export type EncounterUpdateWithoutDepartmentInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutDepartmentInput = {
@@ -4075,6 +4319,7 @@ export type EncounterUncheckedUpdateWithoutDepartmentInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutDepartmentInput = {
@@ -4153,6 +4398,7 @@ export type EncounterUpdateWithoutServiceInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutServiceInput = {
@@ -4187,6 +4433,7 @@ export type EncounterUncheckedUpdateWithoutServiceInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutServiceInput = {
@@ -4265,6 +4512,7 @@ export type EncounterUpdateWithoutPatientInput = {
   deliverySummary?: Prisma.DeliverySummaryUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateWithoutPatientInput = {
@@ -4299,6 +4547,7 @@ export type EncounterUncheckedUpdateWithoutPatientInput = {
   deliverySummary?: Prisma.DeliverySummaryUncheckedUpdateOneWithoutEncounterNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutEncounterNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutEncounterNestedInput
+  admission?: Prisma.AdmissionUncheckedUpdateOneWithoutEncounterNestedInput
 }
 
 export type EncounterUncheckedUpdateManyWithoutPatientInput = {
@@ -4438,6 +4687,7 @@ export type EncounterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   deliverySummary?: boolean | Prisma.Encounter$deliverySummaryArgs<ExtArgs>
   familyPlanningRecords?: boolean | Prisma.Encounter$familyPlanningRecordsArgs<ExtArgs>
   clinicalMessages?: boolean | Prisma.Encounter$clinicalMessagesArgs<ExtArgs>
+  admission?: boolean | Prisma.Encounter$admissionArgs<ExtArgs>
   _count?: boolean | Prisma.EncounterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["encounter"]>
 
@@ -4542,6 +4792,7 @@ export type EncounterInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   deliverySummary?: boolean | Prisma.Encounter$deliverySummaryArgs<ExtArgs>
   familyPlanningRecords?: boolean | Prisma.Encounter$familyPlanningRecordsArgs<ExtArgs>
   clinicalMessages?: boolean | Prisma.Encounter$clinicalMessagesArgs<ExtArgs>
+  admission?: boolean | Prisma.Encounter$admissionArgs<ExtArgs>
   _count?: boolean | Prisma.EncounterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EncounterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4582,6 +4833,7 @@ export type $EncounterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     deliverySummary: Prisma.$DeliverySummaryPayload<ExtArgs> | null
     familyPlanningRecords: Prisma.$FamilyPlanningRecordPayload<ExtArgs>[]
     clinicalMessages: Prisma.$ClinicalMessagePayload<ExtArgs>[]
+    admission: Prisma.$AdmissionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -5028,6 +5280,7 @@ export interface Prisma__EncounterClient<T, Null = never, ExtArgs extends runtim
   deliverySummary<T extends Prisma.Encounter$deliverySummaryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$deliverySummaryArgs<ExtArgs>>): Prisma.Prisma__DeliverySummaryClient<runtime.Types.Result.GetResult<Prisma.$DeliverySummaryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   familyPlanningRecords<T extends Prisma.Encounter$familyPlanningRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$familyPlanningRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FamilyPlanningRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clinicalMessages<T extends Prisma.Encounter$clinicalMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$clinicalMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  admission<T extends Prisma.Encounter$admissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Encounter$admissionArgs<ExtArgs>>): Prisma.Prisma__AdmissionClient<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5771,6 +6024,25 @@ export type Encounter$clinicalMessagesArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.ClinicalMessageScalarFieldEnum | Prisma.ClinicalMessageScalarFieldEnum[]
+}
+
+/**
+ * Encounter.admission
+ */
+export type Encounter$admissionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Admission
+   */
+  select?: Prisma.AdmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Admission
+   */
+  omit?: Prisma.AdmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionInclude<ExtArgs> | null
+  where?: Prisma.AdmissionWhereInput
 }
 
 /**

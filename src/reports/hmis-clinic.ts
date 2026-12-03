@@ -515,7 +515,6 @@ export function immediateDiseaseLabels(): string[] {
 }
 
 export const NOT_RECORDED = [
-  "Inpatient ward (this clinic has no admission register)",
   "Deaths, so every deaths column is left blank",
   "EPI doses, HPV, TT, and vaccine wastage",
   "ART regimens, PMTCT programme detail, and partner testing",

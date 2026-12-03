@@ -76,6 +76,8 @@ export const EncounterStatus = {
   WAITING_REVIEW: 'WAITING_REVIEW',
   WAITING_PHARMACY: 'WAITING_PHARMACY',
   WAITING_PAYMENT: 'WAITING_PAYMENT',
+  WAITING_ADMISSION: 'WAITING_ADMISSION',
+  ADMITTED: 'ADMITTED',
   COMPLETED: 'COMPLETED',
   CANCELLED: 'CANCELLED'
 } as const
@@ -168,7 +170,8 @@ export type ClinicalMessageKind = (typeof ClinicalMessageKind)[keyof typeof Clin
 
 export const ClinicalMessageAuthorSide = {
   DOCTOR: 'DOCTOR',
-  LAB: 'LAB'
+  LAB: 'LAB',
+  NURSE: 'NURSE'
 } as const
 
 export type ClinicalMessageAuthorSide = (typeof ClinicalMessageAuthorSide)[keyof typeof ClinicalMessageAuthorSide]
@@ -212,7 +215,8 @@ export const InvoiceItemType = {
   LAB: 'LAB',
   MEDICINE: 'MEDICINE',
   PROCEDURE: 'PROCEDURE',
-  OTHER: 'OTHER'
+  OTHER: 'OTHER',
+  BED: 'BED'
 } as const
 
 export type InvoiceItemType = (typeof InvoiceItemType)[keyof typeof InvoiceItemType]
@@ -280,10 +284,46 @@ export const NotificationType = {
   EXPIRING_STOCK: 'EXPIRING_STOCK',
   PAYMENT_COMPLETED: 'PAYMENT_COMPLETED',
   REFUND_COMPLETED: 'REFUND_COMPLETED',
-  SYSTEM: 'SYSTEM'
+  SYSTEM: 'SYSTEM',
+  ADMISSION_ORDERED: 'ADMISSION_ORDERED',
+  PATIENT_ADMITTED: 'PATIENT_ADMITTED',
+  DISCHARGE_ORDERED: 'DISCHARGE_ORDERED',
+  PATIENT_DISCHARGED: 'PATIENT_DISCHARGED'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const BedStatus = {
+  AVAILABLE: 'AVAILABLE',
+  OCCUPIED: 'OCCUPIED',
+  CLEANING: 'CLEANING',
+  MAINTENANCE: 'MAINTENANCE'
+} as const
+
+export type BedStatus = (typeof BedStatus)[keyof typeof BedStatus]
+
+
+export const AdmissionStatus = {
+  PENDING_BED: 'PENDING_BED',
+  ADMITTED: 'ADMITTED',
+  DISCHARGE_PENDING: 'DISCHARGE_PENDING',
+  DISCHARGED: 'DISCHARGED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type AdmissionStatus = (typeof AdmissionStatus)[keyof typeof AdmissionStatus]
+
+
+export const DischargeType = {
+  HOME: 'HOME',
+  REFERRED: 'REFERRED',
+  AGAINST_ADVICE: 'AGAINST_ADVICE',
+  DIED: 'DIED',
+  ABSCONDED: 'ABSCONDED'
+} as const
+
+export type DischargeType = (typeof DischargeType)[keyof typeof DischargeType]
 
 
 export const PreviousDeliveryMode = {

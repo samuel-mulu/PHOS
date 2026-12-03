@@ -238,3 +238,23 @@ export type NewbornRecord = Prisma.NewbornRecordModel
  * Separate family planning register (not mixed with ANC/labor).
  */
 export type FamilyPlanningRecord = Prisma.FamilyPlanningRecordModel
+/**
+ * Model Ward
+ * Inpatient ward with a per-day bed price.
+ */
+export type Ward = Prisma.WardModel
+/**
+ * Model Bed
+ * 
+ */
+export type Bed = Prisma.BedModel
+/**
+ * Model Admission
+ * Inpatient stay. Rides on the admitting encounter; its invoice is the running bill.
+ */
+export type Admission = Prisma.AdmissionModel
+/**
+ * Model InpatientObservation
+ * One vitals / nursing observation round during an inpatient stay.
+ */
+export type InpatientObservation = Prisma.InpatientObservationModel

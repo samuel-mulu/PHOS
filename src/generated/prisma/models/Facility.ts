@@ -216,6 +216,7 @@ export type FacilityWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Facility"> | Date | string | null
   departments?: Prisma.DepartmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  wards?: Prisma.WardListRelationFilter
 }
 
 export type FacilityOrderByWithRelationInput = {
@@ -230,6 +231,7 @@ export type FacilityOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   departments?: Prisma.DepartmentOrderByRelationAggregateInput
   encounters?: Prisma.EncounterOrderByRelationAggregateInput
+  wards?: Prisma.WardOrderByRelationAggregateInput
 }
 
 export type FacilityWhereUniqueInput = Prisma.AtLeast<{
@@ -247,6 +249,7 @@ export type FacilityWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Facility"> | Date | string | null
   departments?: Prisma.DepartmentListRelationFilter
   encounters?: Prisma.EncounterListRelationFilter
+  wards?: Prisma.WardListRelationFilter
 }, "id" | "code">
 
 export type FacilityOrderByWithAggregationInput = {
@@ -291,6 +294,7 @@ export type FacilityCreateInput = {
   deletedAt?: Date | string | null
   departments?: Prisma.DepartmentCreateNestedManyWithoutFacilityInput
   encounters?: Prisma.EncounterCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
 }
 
 export type FacilityUncheckedCreateInput = {
@@ -305,6 +309,7 @@ export type FacilityUncheckedCreateInput = {
   deletedAt?: Date | string | null
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutFacilityInput
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
 }
 
 export type FacilityUpdateInput = {
@@ -319,6 +324,7 @@ export type FacilityUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   departments?: Prisma.DepartmentUpdateManyWithoutFacilityNestedInput
   encounters?: Prisma.EncounterUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
 }
 
 export type FacilityUncheckedUpdateInput = {
@@ -333,6 +339,7 @@ export type FacilityUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutFacilityNestedInput
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
 }
 
 export type FacilityCreateManyInput = {
@@ -444,6 +451,20 @@ export type FacilityUpdateOneRequiredWithoutEncountersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FacilityUpdateToOneWithWhereWithoutEncountersInput, Prisma.FacilityUpdateWithoutEncountersInput>, Prisma.FacilityUncheckedUpdateWithoutEncountersInput>
 }
 
+export type FacilityCreateNestedOneWithoutWardsInput = {
+  create?: Prisma.XOR<Prisma.FacilityCreateWithoutWardsInput, Prisma.FacilityUncheckedCreateWithoutWardsInput>
+  connectOrCreate?: Prisma.FacilityCreateOrConnectWithoutWardsInput
+  connect?: Prisma.FacilityWhereUniqueInput
+}
+
+export type FacilityUpdateOneRequiredWithoutWardsNestedInput = {
+  create?: Prisma.XOR<Prisma.FacilityCreateWithoutWardsInput, Prisma.FacilityUncheckedCreateWithoutWardsInput>
+  connectOrCreate?: Prisma.FacilityCreateOrConnectWithoutWardsInput
+  upsert?: Prisma.FacilityUpsertWithoutWardsInput
+  connect?: Prisma.FacilityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FacilityUpdateToOneWithWhereWithoutWardsInput, Prisma.FacilityUpdateWithoutWardsInput>, Prisma.FacilityUncheckedUpdateWithoutWardsInput>
+}
+
 export type FacilityCreateWithoutDepartmentsInput = {
   id?: string
   code: string
@@ -455,6 +476,7 @@ export type FacilityCreateWithoutDepartmentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   encounters?: Prisma.EncounterCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
 }
 
 export type FacilityUncheckedCreateWithoutDepartmentsInput = {
@@ -468,6 +490,7 @@ export type FacilityUncheckedCreateWithoutDepartmentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
 }
 
 export type FacilityCreateOrConnectWithoutDepartmentsInput = {
@@ -497,6 +520,7 @@ export type FacilityUpdateWithoutDepartmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   encounters?: Prisma.EncounterUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
 }
 
 export type FacilityUncheckedUpdateWithoutDepartmentsInput = {
@@ -510,6 +534,7 @@ export type FacilityUncheckedUpdateWithoutDepartmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   encounters?: Prisma.EncounterUncheckedUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
 }
 
 export type FacilityCreateWithoutEncountersInput = {
@@ -523,6 +548,7 @@ export type FacilityCreateWithoutEncountersInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   departments?: Prisma.DepartmentCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardCreateNestedManyWithoutFacilityInput
 }
 
 export type FacilityUncheckedCreateWithoutEncountersInput = {
@@ -536,6 +562,7 @@ export type FacilityUncheckedCreateWithoutEncountersInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutFacilityInput
+  wards?: Prisma.WardUncheckedCreateNestedManyWithoutFacilityInput
 }
 
 export type FacilityCreateOrConnectWithoutEncountersInput = {
@@ -565,6 +592,7 @@ export type FacilityUpdateWithoutEncountersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   departments?: Prisma.DepartmentUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUpdateManyWithoutFacilityNestedInput
 }
 
 export type FacilityUncheckedUpdateWithoutEncountersInput = {
@@ -578,6 +606,79 @@ export type FacilityUncheckedUpdateWithoutEncountersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutFacilityNestedInput
+  wards?: Prisma.WardUncheckedUpdateManyWithoutFacilityNestedInput
+}
+
+export type FacilityCreateWithoutWardsInput = {
+  id?: string
+  code: string
+  name: string
+  phone?: string | null
+  address?: string | null
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  departments?: Prisma.DepartmentCreateNestedManyWithoutFacilityInput
+  encounters?: Prisma.EncounterCreateNestedManyWithoutFacilityInput
+}
+
+export type FacilityUncheckedCreateWithoutWardsInput = {
+  id?: string
+  code: string
+  name: string
+  phone?: string | null
+  address?: string | null
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutFacilityInput
+  encounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutFacilityInput
+}
+
+export type FacilityCreateOrConnectWithoutWardsInput = {
+  where: Prisma.FacilityWhereUniqueInput
+  create: Prisma.XOR<Prisma.FacilityCreateWithoutWardsInput, Prisma.FacilityUncheckedCreateWithoutWardsInput>
+}
+
+export type FacilityUpsertWithoutWardsInput = {
+  update: Prisma.XOR<Prisma.FacilityUpdateWithoutWardsInput, Prisma.FacilityUncheckedUpdateWithoutWardsInput>
+  create: Prisma.XOR<Prisma.FacilityCreateWithoutWardsInput, Prisma.FacilityUncheckedCreateWithoutWardsInput>
+  where?: Prisma.FacilityWhereInput
+}
+
+export type FacilityUpdateToOneWithWhereWithoutWardsInput = {
+  where?: Prisma.FacilityWhereInput
+  data: Prisma.XOR<Prisma.FacilityUpdateWithoutWardsInput, Prisma.FacilityUncheckedUpdateWithoutWardsInput>
+}
+
+export type FacilityUpdateWithoutWardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departments?: Prisma.DepartmentUpdateManyWithoutFacilityNestedInput
+  encounters?: Prisma.EncounterUpdateManyWithoutFacilityNestedInput
+}
+
+export type FacilityUncheckedUpdateWithoutWardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutFacilityNestedInput
+  encounters?: Prisma.EncounterUncheckedUpdateManyWithoutFacilityNestedInput
 }
 
 
@@ -588,11 +689,13 @@ export type FacilityUncheckedUpdateWithoutEncountersInput = {
 export type FacilityCountOutputType = {
   departments: number
   encounters: number
+  wards: number
 }
 
 export type FacilityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   departments?: boolean | FacilityCountOutputTypeCountDepartmentsArgs
   encounters?: boolean | FacilityCountOutputTypeCountEncountersArgs
+  wards?: boolean | FacilityCountOutputTypeCountWardsArgs
 }
 
 /**
@@ -619,6 +722,13 @@ export type FacilityCountOutputTypeCountEncountersArgs<ExtArgs extends runtime.T
   where?: Prisma.EncounterWhereInput
 }
 
+/**
+ * FacilityCountOutputType without action
+ */
+export type FacilityCountOutputTypeCountWardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WardWhereInput
+}
+
 
 export type FacilitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -632,6 +742,7 @@ export type FacilitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   deletedAt?: boolean
   departments?: boolean | Prisma.Facility$departmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Facility$encountersArgs<ExtArgs>
+  wards?: boolean | Prisma.Facility$wardsArgs<ExtArgs>
   _count?: boolean | Prisma.FacilityCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["facility"]>
 
@@ -675,6 +786,7 @@ export type FacilityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type FacilityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   departments?: boolean | Prisma.Facility$departmentsArgs<ExtArgs>
   encounters?: boolean | Prisma.Facility$encountersArgs<ExtArgs>
+  wards?: boolean | Prisma.Facility$wardsArgs<ExtArgs>
   _count?: boolean | Prisma.FacilityCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FacilityIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -685,6 +797,7 @@ export type $FacilityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     departments: Prisma.$DepartmentPayload<ExtArgs>[]
     encounters: Prisma.$EncounterPayload<ExtArgs>[]
+    wards: Prisma.$WardPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1092,6 +1205,7 @@ export interface Prisma__FacilityClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   departments<T extends Prisma.Facility$departmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$departmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   encounters<T extends Prisma.Facility$encountersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$encountersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EncounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wards<T extends Prisma.Facility$wardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facility$wardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1568,6 +1682,30 @@ export type Facility$encountersArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.EncounterScalarFieldEnum | Prisma.EncounterScalarFieldEnum[]
+}
+
+/**
+ * Facility.wards
+ */
+export type Facility$wardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Ward
+   */
+  select?: Prisma.WardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Ward
+   */
+  omit?: Prisma.WardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WardInclude<ExtArgs> | null
+  where?: Prisma.WardWhereInput
+  orderBy?: Prisma.WardOrderByWithRelationInput | Prisma.WardOrderByWithRelationInput[]
+  cursor?: Prisma.WardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WardScalarFieldEnum | Prisma.WardScalarFieldEnum[]
 }
 
 /**

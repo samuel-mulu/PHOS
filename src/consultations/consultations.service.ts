@@ -180,8 +180,19 @@ export class ConsultationsService {
         },
       });
       // Approved "pay later" debt and waived amounts do not block completion.
+      // Inpatients run a bill that is settled at discharge, so signing the
+      // admitting / ward note never waits for payment.
+      const admission = await tx.admission.findUnique({
+        where: { encounterId: item.encounterId },
+        select: { status: true },
+      });
+      const inpatient =
+        admission != null &&
+        ["PENDING_BED", "ADMITTED", "DISCHARGE_PENDING"].includes(
+          admission.status,
+        );
       const unpaidCents = invoice ? invoiceDueNow(invoice) : 0;
-      if (unpaidCents > 0)
+      if (unpaidCents > 0 && !inpatient)
         throw new BadRequestException(
           "Patient has not paid. Collect payment at cashier (or approve pay later) before completing this visit.",
         );
@@ -190,6 +201,29 @@ export class ConsultationsService {
         where: { id },
         data: { status: "FINALIZED", finalizedAt: new Date() },
       });
+      if (inpatient) {
+        // The stay owns the visit status (WAITING_ADMISSION / ADMITTED);
+        // signing the note must not route or close it.
+        await tx.queueEntry.updateMany({
+          where: {
+            encounterId: item.encounterId,
+            station: "DOCTOR",
+            status: { notIn: ["COMPLETED", "CANCELLED"] },
+          },
+          data: { status: "COMPLETED", completedAt: new Date() },
+        });
+        await this.audit.create(
+          {
+            actorId,
+            action: "consultation.finalized",
+            entityType: "Consultation",
+            entityId: id,
+            metadata: { inpatient: true },
+          },
+          tx,
+        );
+        return updated;
+      }
       const [pendingLab, activePrescription] = await Promise.all([
         tx.labOrder.count({
           where: {

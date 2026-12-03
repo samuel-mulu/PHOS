@@ -1,3 +1,4 @@
+import { INPATIENT_STATUSES } from "../encounters/encounter-state";
 import {
   BadRequestException,
   ConflictException,
@@ -116,8 +117,12 @@ export class PharmacyService {
           },
           data: { status: "COMPLETED", completedAt: new Date() },
         });
-        await tx.encounter.update({
-          where: { id: prescription.encounterId },
+        // Inpatient stays keep their status; the bill is settled at discharge.
+        await tx.encounter.updateMany({
+          where: {
+            id: prescription.encounterId,
+            status: { notIn: INPATIENT_STATUSES },
+          },
           data: { status: "WAITING_PAYMENT" },
         });
         const doctorId = prescription.consultation?.doctorId;

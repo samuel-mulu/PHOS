@@ -12,6 +12,8 @@ export function alertPriorityForNotification(
       return "CRITICAL";
     case "LAB_ORDER_CREATED":
     case "LAB_RESULT_VERIFIED":
+    case "ADMISSION_ORDERED":
+    case "DISCHARGE_ORDERED":
       return "HIGH";
     case "SYSTEM":
       if (title?.toLowerCase().includes("payment requested")) return "HIGH";

@@ -1,4 +1,8 @@
 import {
+  INPATIENT_ORDER_BLOCKED,
+  isInpatientStatus,
+} from "../encounters/encounter-state";
+import {
   BadRequestException,
   ConflictException,
   ForbiddenException,
@@ -55,6 +59,8 @@ export class LaboratoryService {
       throw new ConflictException(
         "Lab orders require an active draft consultation you own",
       );
+    if (isInpatientStatus(consultation.encounter.status))
+      throw new ConflictException(INPATIENT_ORDER_BLOCKED);
     const doctorId = consultation.doctorId;
     const tests = await this.prisma.labTest.findMany({
       where: { id: { in: unique }, active: true, deletedAt: null },
@@ -499,57 +505,75 @@ export class LaboratoryService {
         where: { id },
         data: { status: "VERIFIED" },
       });
-      await tx.encounter.update({
+      const visit = await tx.encounter.findUniqueOrThrow({
         where: { id: order.encounterId },
-        data: { status: "WAITING_REVIEW" },
+        select: { status: true },
       });
-      await tx.queueEntry.updateMany({
-        where: {
-          encounterId: order.encounterId,
-          station: "LAB",
-          status: { notIn: ["COMPLETED", "CANCELLED"] },
-        },
-        data: { status: "COMPLETED", completedAt: now },
-      });
-      // Complete other open clinical queues, then put patient back on doctor queue
-      await tx.queueEntry.updateMany({
-        where: {
-          encounterId: order.encounterId,
-          station: { not: "DOCTOR" },
-          status: { in: ["WAITING", "CALLED", "IN_SERVICE"] },
-        },
-        data: { status: "COMPLETED", completedAt: now },
-      });
-      const encounter = await tx.encounter.findUniqueOrThrow({
-        where: { id: order.encounterId },
-        select: { assignedDoctorId: true, priority: true },
-      });
-      const doctorAssignee =
-        order.doctorId ?? encounter.assignedDoctorId ?? null;
-      // Keep encounter assigned to the ordering doctor for the return trip
-      if (order.doctorId && encounter.assignedDoctorId !== order.doctorId) {
+      // Ordered before admission, verified during the stay: results go to the
+      // doctor (message + notification) but the ward owns the visit status.
+      const inpatient = isInpatientStatus(visit.status);
+      if (!inpatient) {
         await tx.encounter.update({
           where: { id: order.encounterId },
-          data: { assignedDoctorId: order.doctorId },
+          data: { status: "WAITING_REVIEW" },
+        });
+        await tx.queueEntry.updateMany({
+          where: {
+            encounterId: order.encounterId,
+            station: "LAB",
+            status: { notIn: ["COMPLETED", "CANCELLED"] },
+          },
+          data: { status: "COMPLETED", completedAt: now },
+        });
+        // Complete other open clinical queues, then put patient back on doctor queue
+        await tx.queueEntry.updateMany({
+          where: {
+            encounterId: order.encounterId,
+            station: { not: "DOCTOR" },
+            status: { in: ["WAITING", "CALLED", "IN_SERVICE"] },
+          },
+          data: { status: "COMPLETED", completedAt: now },
+        });
+        const encounter = await tx.encounter.findUniqueOrThrow({
+          where: { id: order.encounterId },
+          select: { assignedDoctorId: true, priority: true },
+        });
+        const doctorAssignee =
+          order.doctorId ?? encounter.assignedDoctorId ?? null;
+        // Keep encounter assigned to the ordering doctor for the return trip
+        if (order.doctorId && encounter.assignedDoctorId !== order.doctorId) {
+          await tx.encounter.update({
+            where: { id: order.encounterId },
+            data: { assignedDoctorId: order.doctorId },
+          });
+        }
+        // Always start a fresh WAITING doctor entry so "Lab results ready" shows Call/Start
+        await tx.queueEntry.updateMany({
+          where: {
+            encounterId: order.encounterId,
+            station: "DOCTOR",
+            status: { in: ["WAITING", "CALLED", "IN_SERVICE"] },
+          },
+          data: { status: "COMPLETED", completedAt: now },
+        });
+        await tx.queueEntry.create({
+          data: {
+            encounterId: order.encounterId,
+            station: "DOCTOR",
+            priority: order.priority,
+            assignedToId: doctorAssignee,
+          },
+        });
+      } else {
+        await tx.queueEntry.updateMany({
+          where: {
+            encounterId: order.encounterId,
+            station: "LAB",
+            status: { notIn: ["COMPLETED", "CANCELLED"] },
+          },
+          data: { status: "COMPLETED", completedAt: now },
         });
       }
-      // Always start a fresh WAITING doctor entry so "Lab results ready" shows Call/Start
-      await tx.queueEntry.updateMany({
-        where: {
-          encounterId: order.encounterId,
-          station: "DOCTOR",
-          status: { in: ["WAITING", "CALLED", "IN_SERVICE"] },
-        },
-        data: { status: "COMPLETED", completedAt: now },
-      });
-      await tx.queueEntry.create({
-        data: {
-          encounterId: order.encounterId,
-          station: "DOCTOR",
-          priority: order.priority,
-          assignedToId: doctorAssignee,
-        },
-      });
       await this.clinicalMessages.createLinked(tx, {
         encounterId: order.encounterId,
         patientId: order.patientId,

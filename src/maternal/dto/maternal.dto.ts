@@ -10,6 +10,7 @@ import {
   IsString,
   IsUUID,
   Max,
+  MaxLength,
   Min,
   ValidateIf,
   ValidateNested,
@@ -133,6 +134,13 @@ export class UpsertLaborAdmissionDto {
   @Min(30)
   @Max(45)
   temperatureC?: number;
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 1 })
+  @Min(2)
+  @Max(25)
+  hemoglobinGdl?: number;
+  @IsOptional() @IsString() @MaxLength(500) diagnosis?: string;
 }
 
 export class CreateLaborMonitoringDto {
@@ -153,6 +161,17 @@ export class CreateLaborMonitoringDto {
   @IsOptional() @IsInt() @Min(20) @Max(250) pulseRate?: number;
   @IsOptional() @IsInt() @Min(0) urineOutputMl?: number;
   @IsOptional() @IsString() medicationNote?: string;
+  @IsOptional() @IsInt() @Min(4) @Max(80) respiratoryRate?: number;
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 1 })
+  @Min(30)
+  @Max(45)
+  temperatureC?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(100) cervicalEffacementPct?: number;
+  /** Fetal station: -3 .. +3 (free text so "-2", "0", "+1" all work). */
+  @IsOptional() @IsString() @MaxLength(10) station?: string;
+  @IsOptional() @IsString() @MaxLength(500) remark?: string;
 }
 
 export class NewbornDto {

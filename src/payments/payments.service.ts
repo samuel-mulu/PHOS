@@ -208,13 +208,24 @@ export class PaymentsService {
       }
       const invoice = await tx.invoice.findUnique({
         where: { id: invoiceId },
-        include: { encounter: { select: { status: true } } },
+        include: {
+          encounter: {
+            select: { status: true, admission: { select: { status: true } } },
+          },
+        },
       });
       if (!invoice || !["ISSUED", "PARTIALLY_PAID"].includes(invoice.status))
         throw new ConflictException("Invoice is not payable");
-      if (invoice.encounter.status !== "WAITING_PAYMENT")
+      // Inpatients settle at discharge: pay later is allowed once the doctor
+      // has ordered discharge.
+      const dischargeSettlement =
+        invoice.encounter.status === "ADMITTED" &&
+        invoice.encounter.admission?.status === "DISCHARGE_PENDING";
+      if (invoice.encounter.status !== "WAITING_PAYMENT" && !dischargeSettlement)
         throw new ConflictException(
-          "Pay later is only for a patient who is waiting at the cashier",
+          invoice.encounter.status === "ADMITTED"
+            ? "Pay later for an inpatient is only allowed after the doctor orders discharge"
+            : "Pay later is only for a patient who is waiting at the cashier",
         );
       const due = invoiceDueNow(invoice);
       if (due <= 0)

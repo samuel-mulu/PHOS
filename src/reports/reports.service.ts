@@ -376,6 +376,7 @@ export class ReportsService {
                       select: {
                         service: { select: { code: true } },
                         patient: { select: { id: true, sex: true } },
+                        admission: { select: { admittedAt: true } },
                       },
                     },
                   },
@@ -451,7 +452,16 @@ export class ReportsService {
       ]);
 
     const opd = { M: 0, F: 0, total: 0 };
+    // Inpatient = patients put in a ward bed during the period.
     const ipd = { M: 0, F: 0, total: 0 };
+    const admittedRows = await this.prisma.admission.findMany({
+      where: { admittedAt: { gte: from, lte: to }, status: { not: "CANCELLED" } },
+      select: { patient: { select: { sex: true } } },
+    });
+    for (const row of admittedRows) {
+      ipd[sexHmis(row.patient.sex)] += 1;
+      ipd.total += 1;
+    }
     const opdByAge = emptySexMap(OPD_AGE_BANDS);
     let pncVisits = 0;
 
@@ -520,6 +530,7 @@ export class ReportsService {
     const others = emptyOthersRow();
     const otherParts = new Map<string, number>();
     const persons = { M: new Set<string>(), F: new Set<string>() };
+    const ipPersons = { M: new Set<string>(), F: new Set<string>() };
     let malariaExamined = 0;
     let malariaPfLab = 0;
     let malariaPvLab = 0;
@@ -542,7 +553,10 @@ export class ReportsService {
       const test = result.item.labTest;
       const patient = result.item.labOrder.encounter.patient;
       const sex = sexHmis(patient.sex);
-      persons[sex].add(patient.id);
+      // Tests on an admitted visit count as inpatient lab persons.
+      if (result.item.labOrder.encounter.admission?.admittedAt)
+        ipPersons[sex].add(patient.id);
+      else persons[sex].add(patient.id);
       const service = result.item.labOrder.encounter.service?.code ?? "";
       const pregnant =
         ancPatientIds.has(patient.id) || service === "MCH" || service === "PNC";
@@ -709,7 +723,11 @@ export class ReportsService {
           F: persons.F.size,
           total: persons.M.size + persons.F.size,
         },
-        ip: { M: 0, F: 0, total: 0 },
+        ip: {
+          M: ipPersons.M.size,
+          F: ipPersons.F.size,
+          total: ipPersons.M.size + ipPersons.F.size,
+        },
       },
       labTests,
       labOtherBreakdown: [...otherParts.entries()].map(([test, count]) => ({
@@ -768,7 +786,7 @@ export class ReportsService {
       },
       notRecorded: NOT_RECORDED,
       notes: [
-        "Outpatient is every non-cancelled visit in the period. Inpatient stays zero because this clinic has no ward.",
+        "Outpatient is every non-cancelled visit in the period. Inpatient is every patient put in a ward bed in the period (from the admission register).",
         "Persons tested counts each patient once. The test table counts each verified result.",
         "Hemoglobin, ESR, differential count, blood group, and any test not on the list are included under Others. They are not marked positive or negative.",
         "HIV tests are reported under HIV testing, not on the laboratory activity rows.",

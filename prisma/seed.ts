@@ -328,8 +328,29 @@ async function main() {
     });
   }
 
+  // Sample inpatient wards - only when none exist, so admin edits are never overwritten.
+  let wardsSeeded = 0;
+  if ((await prisma.ward.count()) === 0) {
+    const SAMPLE_WARDS = [
+      { code: "GEN", name: "General Ward", dailyRateCents: 50_000, beds: ["1", "2", "3", "4"] },
+      { code: "MAT", name: "Maternity Ward", dailyRateCents: 80_000, beds: ["1", "2"] },
+    ];
+    for (const w of SAMPLE_WARDS) {
+      await prisma.ward.create({
+        data: {
+          facilityId: facility.id,
+          code: w.code,
+          name: w.name,
+          dailyRateCents: w.dailyRateCents,
+          beds: { create: w.beds.map((code) => ({ code })) },
+        },
+      });
+      wardsSeeded += 1;
+    }
+  }
+
   console.log(
-    `Seeded Hiwet Clinic. Services: ${CLINIC_SERVICES.length}. Lab tests: ${LAB_TESTS.length}. Expense categories: ${EXPENSE_CATEGORIES.length}. Income sources: ${OTHER_INCOME_SOURCES.length}. Admin: ${email} · Front desk: ${deskEmail}`,
+    `Seeded Hiwet Clinic. Wards added: ${wardsSeeded}. Services: ${CLINIC_SERVICES.length}. Lab tests: ${LAB_TESTS.length}. Expense categories: ${EXPENSE_CATEGORIES.length}. Income sources: ${OTHER_INCOME_SOURCES.length}. Admin: ${email} · Front desk: ${deskEmail}`,
   );
 }
 void main().finally(() => prisma.$disconnect());

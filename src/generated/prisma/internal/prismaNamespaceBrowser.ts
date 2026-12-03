@@ -94,7 +94,11 @@ export const ModelName = {
   LaborMonitoringEntry: 'LaborMonitoringEntry',
   DeliverySummary: 'DeliverySummary',
   NewbornRecord: 'NewbornRecord',
-  FamilyPlanningRecord: 'FamilyPlanningRecord'
+  FamilyPlanningRecord: 'FamilyPlanningRecord',
+  Ward: 'Ward',
+  Bed: 'Bed',
+  Admission: 'Admission',
+  InpatientObservation: 'InpatientObservation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -828,6 +832,8 @@ export const LaborAdmissionScalarFieldEnum = {
   diastolic: 'diastolic',
   pulseRate: 'pulseRate',
   temperatureC: 'temperatureC',
+  hemoglobinGdl: 'hemoglobinGdl',
+  diagnosis: 'diagnosis',
   recordedById: 'recordedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -852,6 +858,11 @@ export const LaborMonitoringEntryScalarFieldEnum = {
   pulseRate: 'pulseRate',
   urineOutputMl: 'urineOutputMl',
   medicationNote: 'medicationNote',
+  respiratoryRate: 'respiratoryRate',
+  temperatureC: 'temperatureC',
+  cervicalEffacementPct: 'cervicalEffacementPct',
+  station: 'station',
+  remark: 'remark',
   recordedById: 'recordedById',
   createdAt: 'createdAt'
 } as const
@@ -935,6 +946,91 @@ export const FamilyPlanningRecordScalarFieldEnum = {
 } as const
 
 export type FamilyPlanningRecordScalarFieldEnum = (typeof FamilyPlanningRecordScalarFieldEnum)[keyof typeof FamilyPlanningRecordScalarFieldEnum]
+
+
+export const WardScalarFieldEnum = {
+  id: 'id',
+  facilityId: 'facilityId',
+  code: 'code',
+  name: 'name',
+  dailyRateCents: 'dailyRateCents',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type WardScalarFieldEnum = (typeof WardScalarFieldEnum)[keyof typeof WardScalarFieldEnum]
+
+
+export const BedScalarFieldEnum = {
+  id: 'id',
+  wardId: 'wardId',
+  code: 'code',
+  status: 'status',
+  active: 'active',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type BedScalarFieldEnum = (typeof BedScalarFieldEnum)[keyof typeof BedScalarFieldEnum]
+
+
+export const AdmissionScalarFieldEnum = {
+  id: 'id',
+  admissionNumber: 'admissionNumber',
+  encounterId: 'encounterId',
+  patientId: 'patientId',
+  status: 'status',
+  orderedById: 'orderedById',
+  orderedAt: 'orderedAt',
+  admitReason: 'admitReason',
+  admittingDiagnosis: 'admittingDiagnosis',
+  requestedWardId: 'requestedWardId',
+  attendingDoctorId: 'attendingDoctorId',
+  wardId: 'wardId',
+  bedId: 'bedId',
+  admittedById: 'admittedById',
+  admittedAt: 'admittedAt',
+  dischargeOrderedById: 'dischargeOrderedById',
+  dischargeOrderedAt: 'dischargeOrderedAt',
+  dischargeType: 'dischargeType',
+  dischargeDiagnosis: 'dischargeDiagnosis',
+  dischargeSummary: 'dischargeSummary',
+  conditionAtDischarge: 'conditionAtDischarge',
+  dischargeInstructions: 'dischargeInstructions',
+  followUpPlan: 'followUpPlan',
+  dischargedById: 'dischargedById',
+  dischargedAt: 'dischargedAt',
+  cancelReason: 'cancelReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdmissionScalarFieldEnum = (typeof AdmissionScalarFieldEnum)[keyof typeof AdmissionScalarFieldEnum]
+
+
+export const InpatientObservationScalarFieldEnum = {
+  id: 'id',
+  admissionId: 'admissionId',
+  recordedById: 'recordedById',
+  recordedAt: 'recordedAt',
+  temperatureC: 'temperatureC',
+  pulse: 'pulse',
+  respiratoryRate: 'respiratoryRate',
+  bpSystolic: 'bpSystolic',
+  bpDiastolic: 'bpDiastolic',
+  spo2: 'spo2',
+  painScore: 'painScore',
+  intakeMl: 'intakeMl',
+  outputMl: 'outputMl',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type InpatientObservationScalarFieldEnum = (typeof InpatientObservationScalarFieldEnum)[keyof typeof InpatientObservationScalarFieldEnum]
 
 
 export const SortOrder = {

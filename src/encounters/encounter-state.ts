@@ -23,6 +23,7 @@ export const ENCOUNTER_TRANSITIONS: Record<EncounterStatus, EncounterStatus[]> =
       "WAITING_LAB",
       "WAITING_PHARMACY",
       "WAITING_PAYMENT",
+      "WAITING_ADMISSION",
       "CANCELLED",
     ],
     IN_CONSULTATION: [
@@ -31,6 +32,7 @@ export const ENCOUNTER_TRANSITIONS: Record<EncounterStatus, EncounterStatus[]> =
       "WAITING_PAYMENT",
       "WAITING_DOCTOR",
       "WAITING_TRIAGE",
+      "WAITING_ADMISSION",
       "COMPLETED",
       "CANCELLED",
     ],
@@ -40,6 +42,7 @@ export const ENCOUNTER_TRANSITIONS: Record<EncounterStatus, EncounterStatus[]> =
       "WAITING_DOCTOR",
       "WAITING_PHARMACY",
       "WAITING_PAYMENT",
+      "WAITING_ADMISSION",
       "COMPLETED",
       "CANCELLED",
     ],
@@ -57,6 +60,23 @@ export const ENCOUNTER_TRANSITIONS: Record<EncounterStatus, EncounterStatus[]> =
       "COMPLETED",
       "CANCELLED",
     ],
+    // Inpatient: doctor ordered admission -> nurse assigns bed (or order cancelled).
+    WAITING_ADMISSION: ["ADMITTED", "WAITING_DOCTOR"],
+    // Leaves only through discharge (bill settled).
+    ADMITTED: ["COMPLETED"],
     COMPLETED: [],
     CANCELLED: [],
   };
+
+/** Visit statuses owned by an inpatient stay (OPD routing must not touch them). */
+export const INPATIENT_STATUSES: EncounterStatus[] = [
+  "WAITING_ADMISSION",
+  "ADMITTED",
+];
+
+export function isInpatientStatus(status: EncounterStatus): boolean {
+  return INPATIENT_STATUSES.includes(status);
+}
+
+export const INPATIENT_ORDER_BLOCKED =
+  "This patient is admitted. Inpatient lab and medicine orders are not available yet - add the service on the inpatient bill instead.";

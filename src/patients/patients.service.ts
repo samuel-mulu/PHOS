@@ -287,8 +287,10 @@ export class PatientsService {
       ...inv,
       balanceCents: inv.status === "VOID" ? 0 : invoiceBalance(inv),
     }));
+    const activeAdmission = await this.activeAdmission(id);
     return {
       patient,
+      activeAdmission,
       encounters,
       labOrders,
       prescriptions,
@@ -343,13 +345,37 @@ export class PatientsService {
       payLaterCents: rows.reduce(
         (sum, r) =>
           sum +
-          (r.encounter.status === "WAITING_PAYMENT"
+          // Still at the cashier, or a running inpatient bill: only the
+          // approved pay-later part is debt.
+          (["WAITING_PAYMENT", "WAITING_ADMISSION", "ADMITTED"].includes(
+            r.encounter.status,
+          )
             ? Math.min(r.deferredCents, r.balanceCents)
             : r.balanceCents),
         0,
       ),
       invoices: rows,
+      activeAdmission: await this.activeAdmission(id),
     };
+  }
+
+  /** Open inpatient stay (in or waiting for a ward bed) - shown on every station. */
+  private activeAdmission(patientId: string) {
+    return this.prisma.admission.findFirst({
+      where: {
+        patientId,
+        status: { in: ["PENDING_BED", "ADMITTED", "DISCHARGE_PENDING"] },
+      },
+      select: {
+        id: true,
+        admissionNumber: true,
+        status: true,
+        admittedAt: true,
+        encounterId: true,
+        ward: { select: { id: true, name: true } },
+        bed: { select: { id: true, code: true } },
+      },
+    });
   }
   async findOne(id: string) {
     const patient = await this.prisma.patient.findFirst({

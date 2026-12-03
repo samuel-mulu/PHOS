@@ -440,7 +440,11 @@ export const ModelName = {
   LaborMonitoringEntry: 'LaborMonitoringEntry',
   DeliverySummary: 'DeliverySummary',
   NewbornRecord: 'NewbornRecord',
-  FamilyPlanningRecord: 'FamilyPlanningRecord'
+  FamilyPlanningRecord: 'FamilyPlanningRecord',
+  Ward: 'Ward',
+  Bed: 'Bed',
+  Admission: 'Admission',
+  InpatientObservation: 'InpatientObservation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -456,7 +460,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "refreshSession" | "facility" | "department" | "service" | "patient" | "encounter" | "appointment" | "queueEntry" | "triage" | "consultation" | "diagnosis" | "auditLog" | "labTest" | "labOrder" | "clinicalMessage" | "labOrderItem" | "labResult" | "prescription" | "prescriptionItem" | "medicine" | "supplier" | "inventoryBatch" | "inventoryMovement" | "dispensing" | "dispensingItem" | "invoice" | "invoiceAdjustment" | "invoiceItem" | "payment" | "refund" | "expenseCategory" | "expense" | "otherIncomeSource" | "otherIncome" | "cashSession" | "notification" | "obstetricHistory" | "ancVisit" | "laborAdmission" | "laborMonitoringEntry" | "deliverySummary" | "newbornRecord" | "familyPlanningRecord"
+    modelProps: "user" | "refreshSession" | "facility" | "department" | "service" | "patient" | "encounter" | "appointment" | "queueEntry" | "triage" | "consultation" | "diagnosis" | "auditLog" | "labTest" | "labOrder" | "clinicalMessage" | "labOrderItem" | "labResult" | "prescription" | "prescriptionItem" | "medicine" | "supplier" | "inventoryBatch" | "inventoryMovement" | "dispensing" | "dispensingItem" | "invoice" | "invoiceAdjustment" | "invoiceItem" | "payment" | "refund" | "expenseCategory" | "expense" | "otherIncomeSource" | "otherIncome" | "cashSession" | "notification" | "obstetricHistory" | "ancVisit" | "laborAdmission" | "laborMonitoringEntry" | "deliverySummary" | "newbornRecord" | "familyPlanningRecord" | "ward" | "bed" | "admission" | "inpatientObservation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3716,6 +3720,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Ward: {
+      payload: Prisma.$WardPayload<ExtArgs>
+      fields: Prisma.WardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>
+        }
+        findFirst: {
+          args: Prisma.WardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>
+        }
+        findMany: {
+          args: Prisma.WardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>[]
+        }
+        create: {
+          args: Prisma.WardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>
+        }
+        createMany: {
+          args: Prisma.WardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>[]
+        }
+        delete: {
+          args: Prisma.WardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>
+        }
+        update: {
+          args: Prisma.WardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>
+        }
+        deleteMany: {
+          args: Prisma.WardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>[]
+        }
+        upsert: {
+          args: Prisma.WardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WardPayload>
+        }
+        aggregate: {
+          args: Prisma.WardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWard>
+        }
+        groupBy: {
+          args: Prisma.WardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WardCountAggregateOutputType> | number
+        }
+      }
+    }
+    Bed: {
+      payload: Prisma.$BedPayload<ExtArgs>
+      fields: Prisma.BedFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BedFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BedFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>
+        }
+        findFirst: {
+          args: Prisma.BedFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BedFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>
+        }
+        findMany: {
+          args: Prisma.BedFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>[]
+        }
+        create: {
+          args: Prisma.BedCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>
+        }
+        createMany: {
+          args: Prisma.BedCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BedCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>[]
+        }
+        delete: {
+          args: Prisma.BedDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>
+        }
+        update: {
+          args: Prisma.BedUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>
+        }
+        deleteMany: {
+          args: Prisma.BedDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BedUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BedUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>[]
+        }
+        upsert: {
+          args: Prisma.BedUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BedPayload>
+        }
+        aggregate: {
+          args: Prisma.BedAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBed>
+        }
+        groupBy: {
+          args: Prisma.BedGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BedGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BedCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BedCountAggregateOutputType> | number
+        }
+      }
+    }
+    Admission: {
+      payload: Prisma.$AdmissionPayload<ExtArgs>
+      fields: Prisma.AdmissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdmissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdmissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>
+        }
+        findFirst: {
+          args: Prisma.AdmissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdmissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>
+        }
+        findMany: {
+          args: Prisma.AdmissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>[]
+        }
+        create: {
+          args: Prisma.AdmissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>
+        }
+        createMany: {
+          args: Prisma.AdmissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdmissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>[]
+        }
+        delete: {
+          args: Prisma.AdmissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>
+        }
+        update: {
+          args: Prisma.AdmissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdmissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdmissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdmissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdmissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdmissionPayload>
+        }
+        aggregate: {
+          args: Prisma.AdmissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdmission>
+        }
+        groupBy: {
+          args: Prisma.AdmissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdmissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdmissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdmissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    InpatientObservation: {
+      payload: Prisma.$InpatientObservationPayload<ExtArgs>
+      fields: Prisma.InpatientObservationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InpatientObservationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InpatientObservationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>
+        }
+        findFirst: {
+          args: Prisma.InpatientObservationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InpatientObservationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>
+        }
+        findMany: {
+          args: Prisma.InpatientObservationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>[]
+        }
+        create: {
+          args: Prisma.InpatientObservationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>
+        }
+        createMany: {
+          args: Prisma.InpatientObservationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InpatientObservationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>[]
+        }
+        delete: {
+          args: Prisma.InpatientObservationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>
+        }
+        update: {
+          args: Prisma.InpatientObservationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>
+        }
+        deleteMany: {
+          args: Prisma.InpatientObservationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InpatientObservationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InpatientObservationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>[]
+        }
+        upsert: {
+          args: Prisma.InpatientObservationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InpatientObservationPayload>
+        }
+        aggregate: {
+          args: Prisma.InpatientObservationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInpatientObservation>
+        }
+        groupBy: {
+          args: Prisma.InpatientObservationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InpatientObservationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InpatientObservationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InpatientObservationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4470,6 +4770,8 @@ export const LaborAdmissionScalarFieldEnum = {
   diastolic: 'diastolic',
   pulseRate: 'pulseRate',
   temperatureC: 'temperatureC',
+  hemoglobinGdl: 'hemoglobinGdl',
+  diagnosis: 'diagnosis',
   recordedById: 'recordedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -4494,6 +4796,11 @@ export const LaborMonitoringEntryScalarFieldEnum = {
   pulseRate: 'pulseRate',
   urineOutputMl: 'urineOutputMl',
   medicationNote: 'medicationNote',
+  respiratoryRate: 'respiratoryRate',
+  temperatureC: 'temperatureC',
+  cervicalEffacementPct: 'cervicalEffacementPct',
+  station: 'station',
+  remark: 'remark',
   recordedById: 'recordedById',
   createdAt: 'createdAt'
 } as const
@@ -4577,6 +4884,91 @@ export const FamilyPlanningRecordScalarFieldEnum = {
 } as const
 
 export type FamilyPlanningRecordScalarFieldEnum = (typeof FamilyPlanningRecordScalarFieldEnum)[keyof typeof FamilyPlanningRecordScalarFieldEnum]
+
+
+export const WardScalarFieldEnum = {
+  id: 'id',
+  facilityId: 'facilityId',
+  code: 'code',
+  name: 'name',
+  dailyRateCents: 'dailyRateCents',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type WardScalarFieldEnum = (typeof WardScalarFieldEnum)[keyof typeof WardScalarFieldEnum]
+
+
+export const BedScalarFieldEnum = {
+  id: 'id',
+  wardId: 'wardId',
+  code: 'code',
+  status: 'status',
+  active: 'active',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type BedScalarFieldEnum = (typeof BedScalarFieldEnum)[keyof typeof BedScalarFieldEnum]
+
+
+export const AdmissionScalarFieldEnum = {
+  id: 'id',
+  admissionNumber: 'admissionNumber',
+  encounterId: 'encounterId',
+  patientId: 'patientId',
+  status: 'status',
+  orderedById: 'orderedById',
+  orderedAt: 'orderedAt',
+  admitReason: 'admitReason',
+  admittingDiagnosis: 'admittingDiagnosis',
+  requestedWardId: 'requestedWardId',
+  attendingDoctorId: 'attendingDoctorId',
+  wardId: 'wardId',
+  bedId: 'bedId',
+  admittedById: 'admittedById',
+  admittedAt: 'admittedAt',
+  dischargeOrderedById: 'dischargeOrderedById',
+  dischargeOrderedAt: 'dischargeOrderedAt',
+  dischargeType: 'dischargeType',
+  dischargeDiagnosis: 'dischargeDiagnosis',
+  dischargeSummary: 'dischargeSummary',
+  conditionAtDischarge: 'conditionAtDischarge',
+  dischargeInstructions: 'dischargeInstructions',
+  followUpPlan: 'followUpPlan',
+  dischargedById: 'dischargedById',
+  dischargedAt: 'dischargedAt',
+  cancelReason: 'cancelReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdmissionScalarFieldEnum = (typeof AdmissionScalarFieldEnum)[keyof typeof AdmissionScalarFieldEnum]
+
+
+export const InpatientObservationScalarFieldEnum = {
+  id: 'id',
+  admissionId: 'admissionId',
+  recordedById: 'recordedById',
+  recordedAt: 'recordedAt',
+  temperatureC: 'temperatureC',
+  pulse: 'pulse',
+  respiratoryRate: 'respiratoryRate',
+  bpSystolic: 'bpSystolic',
+  bpDiastolic: 'bpDiastolic',
+  spo2: 'spo2',
+  painScore: 'painScore',
+  intakeMl: 'intakeMl',
+  outputMl: 'outputMl',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type InpatientObservationScalarFieldEnum = (typeof InpatientObservationScalarFieldEnum)[keyof typeof InpatientObservationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -5362,6 +5754,48 @@ export type ListEnumFpOutcomeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
+ * Reference to a field of type 'BedStatus'
+ */
+export type EnumBedStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BedStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BedStatus[]'
+ */
+export type ListEnumBedStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BedStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AdmissionStatus'
+ */
+export type EnumAdmissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdmissionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AdmissionStatus[]'
+ */
+export type ListEnumAdmissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdmissionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DischargeType'
+ */
+export type EnumDischargeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DischargeType'>
+    
+
+
+/**
+ * Reference to a field of type 'DischargeType[]'
+ */
+export type ListEnumDischargeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DischargeType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -5569,6 +6003,10 @@ export type GlobalOmitConfig = {
   deliverySummary?: Prisma.DeliverySummaryOmit
   newbornRecord?: Prisma.NewbornRecordOmit
   familyPlanningRecord?: Prisma.FamilyPlanningRecordOmit
+  ward?: Prisma.WardOmit
+  bed?: Prisma.BedOmit
+  admission?: Prisma.AdmissionOmit
+  inpatientObservation?: Prisma.InpatientObservationOmit
 }
 
 /* Types for Logging */

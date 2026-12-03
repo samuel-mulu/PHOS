@@ -30,16 +30,13 @@ function authorSideForRole(role: Role): ClinicalMessageAuthorSide {
   if (role === Role.LAB_TECH || role === Role.LAB_SUPERVISOR) {
     return ClinicalMessageAuthorSide.LAB;
   }
-  if (
-    role === Role.DOCTOR ||
-    role === Role.ADMIN ||
-    role === Role.CEO ||
-    role === Role.NURSE
-  ) {
+  // Nurses get their own side so ward nursing notes read distinctly.
+  if (role === Role.NURSE) return ClinicalMessageAuthorSide.NURSE;
+  if (role === Role.DOCTOR || role === Role.ADMIN || role === Role.CEO) {
     return ClinicalMessageAuthorSide.DOCTOR;
   }
   throw new ForbiddenException(
-    "Only doctor or lab staff can post clinical messages",
+    "Only doctor, nurse or lab staff can post clinical messages",
   );
 }
 

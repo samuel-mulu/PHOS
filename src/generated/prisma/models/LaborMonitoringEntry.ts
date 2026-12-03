@@ -36,6 +36,9 @@ export type LaborMonitoringEntryAvgAggregateOutputType = {
   diastolic: number | null
   pulseRate: number | null
   urineOutputMl: number | null
+  respiratoryRate: number | null
+  temperatureC: runtime.Decimal | null
+  cervicalEffacementPct: number | null
 }
 
 export type LaborMonitoringEntrySumAggregateOutputType = {
@@ -48,6 +51,9 @@ export type LaborMonitoringEntrySumAggregateOutputType = {
   diastolic: number | null
   pulseRate: number | null
   urineOutputMl: number | null
+  respiratoryRate: number | null
+  temperatureC: runtime.Decimal | null
+  cervicalEffacementPct: number | null
 }
 
 export type LaborMonitoringEntryMinAggregateOutputType = {
@@ -65,6 +71,11 @@ export type LaborMonitoringEntryMinAggregateOutputType = {
   pulseRate: number | null
   urineOutputMl: number | null
   medicationNote: string | null
+  respiratoryRate: number | null
+  temperatureC: runtime.Decimal | null
+  cervicalEffacementPct: number | null
+  station: string | null
+  remark: string | null
   recordedById: string | null
   createdAt: Date | null
 }
@@ -84,6 +95,11 @@ export type LaborMonitoringEntryMaxAggregateOutputType = {
   pulseRate: number | null
   urineOutputMl: number | null
   medicationNote: string | null
+  respiratoryRate: number | null
+  temperatureC: runtime.Decimal | null
+  cervicalEffacementPct: number | null
+  station: string | null
+  remark: string | null
   recordedById: string | null
   createdAt: Date | null
 }
@@ -103,6 +119,11 @@ export type LaborMonitoringEntryCountAggregateOutputType = {
   pulseRate: number
   urineOutputMl: number
   medicationNote: number
+  respiratoryRate: number
+  temperatureC: number
+  cervicalEffacementPct: number
+  station: number
+  remark: number
   recordedById: number
   createdAt: number
   _all: number
@@ -119,6 +140,9 @@ export type LaborMonitoringEntryAvgAggregateInputType = {
   diastolic?: true
   pulseRate?: true
   urineOutputMl?: true
+  respiratoryRate?: true
+  temperatureC?: true
+  cervicalEffacementPct?: true
 }
 
 export type LaborMonitoringEntrySumAggregateInputType = {
@@ -131,6 +155,9 @@ export type LaborMonitoringEntrySumAggregateInputType = {
   diastolic?: true
   pulseRate?: true
   urineOutputMl?: true
+  respiratoryRate?: true
+  temperatureC?: true
+  cervicalEffacementPct?: true
 }
 
 export type LaborMonitoringEntryMinAggregateInputType = {
@@ -148,6 +175,11 @@ export type LaborMonitoringEntryMinAggregateInputType = {
   pulseRate?: true
   urineOutputMl?: true
   medicationNote?: true
+  respiratoryRate?: true
+  temperatureC?: true
+  cervicalEffacementPct?: true
+  station?: true
+  remark?: true
   recordedById?: true
   createdAt?: true
 }
@@ -167,6 +199,11 @@ export type LaborMonitoringEntryMaxAggregateInputType = {
   pulseRate?: true
   urineOutputMl?: true
   medicationNote?: true
+  respiratoryRate?: true
+  temperatureC?: true
+  cervicalEffacementPct?: true
+  station?: true
+  remark?: true
   recordedById?: true
   createdAt?: true
 }
@@ -186,6 +223,11 @@ export type LaborMonitoringEntryCountAggregateInputType = {
   pulseRate?: true
   urineOutputMl?: true
   medicationNote?: true
+  respiratoryRate?: true
+  temperatureC?: true
+  cervicalEffacementPct?: true
+  station?: true
+  remark?: true
   recordedById?: true
   createdAt?: true
   _all?: true
@@ -292,6 +334,11 @@ export type LaborMonitoringEntryGroupByOutputType = {
   pulseRate: number | null
   urineOutputMl: number | null
   medicationNote: string | null
+  respiratoryRate: number | null
+  temperatureC: runtime.Decimal | null
+  cervicalEffacementPct: number | null
+  station: string | null
+  remark: string | null
   recordedById: string
   createdAt: Date
   _count: LaborMonitoringEntryCountAggregateOutputType | null
@@ -334,6 +381,11 @@ export type LaborMonitoringEntryWhereInput = {
   pulseRate?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
   urineOutputMl?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
   medicationNote?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
+  respiratoryRate?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
+  temperatureC?: Prisma.DecimalNullableFilter<"LaborMonitoringEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
+  station?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
+  remark?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
   recordedById?: Prisma.UuidFilter<"LaborMonitoringEntry"> | string
   createdAt?: Prisma.DateTimeFilter<"LaborMonitoringEntry"> | Date | string
   laborAdmission?: Prisma.XOR<Prisma.LaborAdmissionScalarRelationFilter, Prisma.LaborAdmissionWhereInput>
@@ -355,6 +407,11 @@ export type LaborMonitoringEntryOrderByWithRelationInput = {
   pulseRate?: Prisma.SortOrderInput | Prisma.SortOrder
   urineOutputMl?: Prisma.SortOrderInput | Prisma.SortOrder
   medicationNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  respiratoryRate?: Prisma.SortOrderInput | Prisma.SortOrder
+  temperatureC?: Prisma.SortOrderInput | Prisma.SortOrder
+  cervicalEffacementPct?: Prisma.SortOrderInput | Prisma.SortOrder
+  station?: Prisma.SortOrderInput | Prisma.SortOrder
+  remark?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   laborAdmission?: Prisma.LaborAdmissionOrderByWithRelationInput
@@ -379,6 +436,11 @@ export type LaborMonitoringEntryWhereUniqueInput = Prisma.AtLeast<{
   pulseRate?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
   urineOutputMl?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
   medicationNote?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
+  respiratoryRate?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
+  temperatureC?: Prisma.DecimalNullableFilter<"LaborMonitoringEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
+  station?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
+  remark?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
   recordedById?: Prisma.UuidFilter<"LaborMonitoringEntry"> | string
   createdAt?: Prisma.DateTimeFilter<"LaborMonitoringEntry"> | Date | string
   laborAdmission?: Prisma.XOR<Prisma.LaborAdmissionScalarRelationFilter, Prisma.LaborAdmissionWhereInput>
@@ -400,6 +462,11 @@ export type LaborMonitoringEntryOrderByWithAggregationInput = {
   pulseRate?: Prisma.SortOrderInput | Prisma.SortOrder
   urineOutputMl?: Prisma.SortOrderInput | Prisma.SortOrder
   medicationNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  respiratoryRate?: Prisma.SortOrderInput | Prisma.SortOrder
+  temperatureC?: Prisma.SortOrderInput | Prisma.SortOrder
+  cervicalEffacementPct?: Prisma.SortOrderInput | Prisma.SortOrder
+  station?: Prisma.SortOrderInput | Prisma.SortOrder
+  remark?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.LaborMonitoringEntryCountOrderByAggregateInput
@@ -427,6 +494,11 @@ export type LaborMonitoringEntryScalarWhereWithAggregatesInput = {
   pulseRate?: Prisma.IntNullableWithAggregatesFilter<"LaborMonitoringEntry"> | number | null
   urineOutputMl?: Prisma.IntNullableWithAggregatesFilter<"LaborMonitoringEntry"> | number | null
   medicationNote?: Prisma.StringNullableWithAggregatesFilter<"LaborMonitoringEntry"> | string | null
+  respiratoryRate?: Prisma.IntNullableWithAggregatesFilter<"LaborMonitoringEntry"> | number | null
+  temperatureC?: Prisma.DecimalNullableWithAggregatesFilter<"LaborMonitoringEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.IntNullableWithAggregatesFilter<"LaborMonitoringEntry"> | number | null
+  station?: Prisma.StringNullableWithAggregatesFilter<"LaborMonitoringEntry"> | string | null
+  remark?: Prisma.StringNullableWithAggregatesFilter<"LaborMonitoringEntry"> | string | null
   recordedById?: Prisma.UuidWithAggregatesFilter<"LaborMonitoringEntry"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LaborMonitoringEntry"> | Date | string
 }
@@ -445,6 +517,11 @@ export type LaborMonitoringEntryCreateInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   createdAt?: Date | string
   laborAdmission: Prisma.LaborAdmissionCreateNestedOneWithoutMonitoringEntriesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutLaborMonitoringInput
@@ -465,6 +542,11 @@ export type LaborMonitoringEntryUncheckedCreateInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   recordedById: string
   createdAt?: Date | string
 }
@@ -483,6 +565,11 @@ export type LaborMonitoringEntryUpdateInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   laborAdmission?: Prisma.LaborAdmissionUpdateOneRequiredWithoutMonitoringEntriesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutLaborMonitoringNestedInput
@@ -503,6 +590,11 @@ export type LaborMonitoringEntryUncheckedUpdateInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -522,6 +614,11 @@ export type LaborMonitoringEntryCreateManyInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   recordedById: string
   createdAt?: Date | string
 }
@@ -540,6 +637,11 @@ export type LaborMonitoringEntryUpdateManyMutationInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -558,6 +660,11 @@ export type LaborMonitoringEntryUncheckedUpdateManyInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -587,6 +694,11 @@ export type LaborMonitoringEntryCountOrderByAggregateInput = {
   pulseRate?: Prisma.SortOrder
   urineOutputMl?: Prisma.SortOrder
   medicationNote?: Prisma.SortOrder
+  respiratoryRate?: Prisma.SortOrder
+  temperatureC?: Prisma.SortOrder
+  cervicalEffacementPct?: Prisma.SortOrder
+  station?: Prisma.SortOrder
+  remark?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -601,6 +713,9 @@ export type LaborMonitoringEntryAvgOrderByAggregateInput = {
   diastolic?: Prisma.SortOrder
   pulseRate?: Prisma.SortOrder
   urineOutputMl?: Prisma.SortOrder
+  respiratoryRate?: Prisma.SortOrder
+  temperatureC?: Prisma.SortOrder
+  cervicalEffacementPct?: Prisma.SortOrder
 }
 
 export type LaborMonitoringEntryMaxOrderByAggregateInput = {
@@ -618,6 +733,11 @@ export type LaborMonitoringEntryMaxOrderByAggregateInput = {
   pulseRate?: Prisma.SortOrder
   urineOutputMl?: Prisma.SortOrder
   medicationNote?: Prisma.SortOrder
+  respiratoryRate?: Prisma.SortOrder
+  temperatureC?: Prisma.SortOrder
+  cervicalEffacementPct?: Prisma.SortOrder
+  station?: Prisma.SortOrder
+  remark?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -637,6 +757,11 @@ export type LaborMonitoringEntryMinOrderByAggregateInput = {
   pulseRate?: Prisma.SortOrder
   urineOutputMl?: Prisma.SortOrder
   medicationNote?: Prisma.SortOrder
+  respiratoryRate?: Prisma.SortOrder
+  temperatureC?: Prisma.SortOrder
+  cervicalEffacementPct?: Prisma.SortOrder
+  station?: Prisma.SortOrder
+  remark?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -651,6 +776,9 @@ export type LaborMonitoringEntrySumOrderByAggregateInput = {
   diastolic?: Prisma.SortOrder
   pulseRate?: Prisma.SortOrder
   urineOutputMl?: Prisma.SortOrder
+  respiratoryRate?: Prisma.SortOrder
+  temperatureC?: Prisma.SortOrder
+  cervicalEffacementPct?: Prisma.SortOrder
 }
 
 export type LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput = {
@@ -751,6 +879,11 @@ export type LaborMonitoringEntryCreateWithoutRecordedByInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   createdAt?: Date | string
   laborAdmission: Prisma.LaborAdmissionCreateNestedOneWithoutMonitoringEntriesInput
 }
@@ -770,6 +903,11 @@ export type LaborMonitoringEntryUncheckedCreateWithoutRecordedByInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   createdAt?: Date | string
 }
 
@@ -817,6 +955,11 @@ export type LaborMonitoringEntryScalarWhereInput = {
   pulseRate?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
   urineOutputMl?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
   medicationNote?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
+  respiratoryRate?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
+  temperatureC?: Prisma.DecimalNullableFilter<"LaborMonitoringEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.IntNullableFilter<"LaborMonitoringEntry"> | number | null
+  station?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
+  remark?: Prisma.StringNullableFilter<"LaborMonitoringEntry"> | string | null
   recordedById?: Prisma.UuidFilter<"LaborMonitoringEntry"> | string
   createdAt?: Prisma.DateTimeFilter<"LaborMonitoringEntry"> | Date | string
 }
@@ -835,6 +978,11 @@ export type LaborMonitoringEntryCreateWithoutLaborAdmissionInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   createdAt?: Date | string
   recordedBy: Prisma.UserCreateNestedOneWithoutLaborMonitoringInput
 }
@@ -853,6 +1001,11 @@ export type LaborMonitoringEntryUncheckedCreateWithoutLaborAdmissionInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   recordedById: string
   createdAt?: Date | string
 }
@@ -898,6 +1051,11 @@ export type LaborMonitoringEntryCreateManyRecordedByInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   createdAt?: Date | string
 }
 
@@ -915,6 +1073,11 @@ export type LaborMonitoringEntryUpdateWithoutRecordedByInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   laborAdmission?: Prisma.LaborAdmissionUpdateOneRequiredWithoutMonitoringEntriesNestedInput
 }
@@ -934,6 +1097,11 @@ export type LaborMonitoringEntryUncheckedUpdateWithoutRecordedByInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -952,6 +1120,11 @@ export type LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -969,6 +1142,11 @@ export type LaborMonitoringEntryCreateManyLaborAdmissionInput = {
   pulseRate?: number | null
   urineOutputMl?: number | null
   medicationNote?: string | null
+  respiratoryRate?: number | null
+  temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: number | null
+  station?: string | null
+  remark?: string | null
   recordedById: string
   createdAt?: Date | string
 }
@@ -987,6 +1165,11 @@ export type LaborMonitoringEntryUpdateWithoutLaborAdmissionInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutLaborMonitoringNestedInput
 }
@@ -1005,6 +1188,11 @@ export type LaborMonitoringEntryUncheckedUpdateWithoutLaborAdmissionInput = {
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1023,6 +1211,11 @@ export type LaborMonitoringEntryUncheckedUpdateManyWithoutLaborAdmissionInput = 
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   urineOutputMl?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   medicationNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respiratoryRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cervicalEffacementPct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  station?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remark?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1044,6 +1237,11 @@ export type LaborMonitoringEntrySelect<ExtArgs extends runtime.Types.Extensions.
   pulseRate?: boolean
   urineOutputMl?: boolean
   medicationNote?: boolean
+  respiratoryRate?: boolean
+  temperatureC?: boolean
+  cervicalEffacementPct?: boolean
+  station?: boolean
+  remark?: boolean
   recordedById?: boolean
   createdAt?: boolean
   laborAdmission?: boolean | Prisma.LaborAdmissionDefaultArgs<ExtArgs>
@@ -1065,6 +1263,11 @@ export type LaborMonitoringEntrySelectCreateManyAndReturn<ExtArgs extends runtim
   pulseRate?: boolean
   urineOutputMl?: boolean
   medicationNote?: boolean
+  respiratoryRate?: boolean
+  temperatureC?: boolean
+  cervicalEffacementPct?: boolean
+  station?: boolean
+  remark?: boolean
   recordedById?: boolean
   createdAt?: boolean
   laborAdmission?: boolean | Prisma.LaborAdmissionDefaultArgs<ExtArgs>
@@ -1086,6 +1289,11 @@ export type LaborMonitoringEntrySelectUpdateManyAndReturn<ExtArgs extends runtim
   pulseRate?: boolean
   urineOutputMl?: boolean
   medicationNote?: boolean
+  respiratoryRate?: boolean
+  temperatureC?: boolean
+  cervicalEffacementPct?: boolean
+  station?: boolean
+  remark?: boolean
   recordedById?: boolean
   createdAt?: boolean
   laborAdmission?: boolean | Prisma.LaborAdmissionDefaultArgs<ExtArgs>
@@ -1107,11 +1315,16 @@ export type LaborMonitoringEntrySelectScalar = {
   pulseRate?: boolean
   urineOutputMl?: boolean
   medicationNote?: boolean
+  respiratoryRate?: boolean
+  temperatureC?: boolean
+  cervicalEffacementPct?: boolean
+  station?: boolean
+  remark?: boolean
   recordedById?: boolean
   createdAt?: boolean
 }
 
-export type LaborMonitoringEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "laborAdmissionId" | "recordedAt" | "cervicalDilatationCm" | "fetalHeartRate" | "contractionsPer10Min" | "contractionDurationSec" | "membraneLiquorNote" | "descentFifths" | "systolic" | "diastolic" | "pulseRate" | "urineOutputMl" | "medicationNote" | "recordedById" | "createdAt", ExtArgs["result"]["laborMonitoringEntry"]>
+export type LaborMonitoringEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "laborAdmissionId" | "recordedAt" | "cervicalDilatationCm" | "fetalHeartRate" | "contractionsPer10Min" | "contractionDurationSec" | "membraneLiquorNote" | "descentFifths" | "systolic" | "diastolic" | "pulseRate" | "urineOutputMl" | "medicationNote" | "respiratoryRate" | "temperatureC" | "cervicalEffacementPct" | "station" | "remark" | "recordedById" | "createdAt", ExtArgs["result"]["laborMonitoringEntry"]>
 export type LaborMonitoringEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   laborAdmission?: boolean | Prisma.LaborAdmissionDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1146,6 +1359,17 @@ export type $LaborMonitoringEntryPayload<ExtArgs extends runtime.Types.Extension
     pulseRate: number | null
     urineOutputMl: number | null
     medicationNote: string | null
+    /**
+     * Labor follow-up chart columns (paper form).
+     */
+    respiratoryRate: number | null
+    temperatureC: runtime.Decimal | null
+    cervicalEffacementPct: number | null
+    /**
+     * Fetal station, e.g. -3 .. +3.
+     */
+    station: string | null
+    remark: string | null
     recordedById: string
     createdAt: Date
   }, ExtArgs["result"]["laborMonitoringEntry"]>
@@ -1587,6 +1811,11 @@ export interface LaborMonitoringEntryFieldRefs {
   readonly pulseRate: Prisma.FieldRef<"LaborMonitoringEntry", 'Int'>
   readonly urineOutputMl: Prisma.FieldRef<"LaborMonitoringEntry", 'Int'>
   readonly medicationNote: Prisma.FieldRef<"LaborMonitoringEntry", 'String'>
+  readonly respiratoryRate: Prisma.FieldRef<"LaborMonitoringEntry", 'Int'>
+  readonly temperatureC: Prisma.FieldRef<"LaborMonitoringEntry", 'Decimal'>
+  readonly cervicalEffacementPct: Prisma.FieldRef<"LaborMonitoringEntry", 'Int'>
+  readonly station: Prisma.FieldRef<"LaborMonitoringEntry", 'String'>
+  readonly remark: Prisma.FieldRef<"LaborMonitoringEntry", 'String'>
   readonly recordedById: Prisma.FieldRef<"LaborMonitoringEntry", 'String'>
   readonly createdAt: Prisma.FieldRef<"LaborMonitoringEntry", 'DateTime'>
 }

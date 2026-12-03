@@ -29,6 +29,8 @@ import { AppointmentsModule } from "./appointments/appointments.module";
 import { ReportsModule } from "./reports/reports.module";
 import { ExpensesModule } from "./expenses/expenses.module";
 import { OtherIncomeModule } from "./other-income/other-income.module";
+import { WardsModule } from "./wards/wards.module";
+import { AdmissionsModule } from "./admissions/admissions.module";
 import { JwtAuthGuard } from "./auth/guards/jwt-auth.guard";
 import { RolesGuard } from "./auth/guards/roles.guard";
 
@@ -62,6 +64,8 @@ import { RolesGuard } from "./auth/guards/roles.guard";
     ReportsModule,
     ExpensesModule,
     OtherIncomeModule,
+    WardsModule,
+    AdmissionsModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

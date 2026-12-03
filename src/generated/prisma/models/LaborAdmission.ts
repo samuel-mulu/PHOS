@@ -35,6 +35,7 @@ export type LaborAdmissionAvgAggregateOutputType = {
   diastolic: number | null
   pulseRate: number | null
   temperatureC: runtime.Decimal | null
+  hemoglobinGdl: runtime.Decimal | null
 }
 
 export type LaborAdmissionSumAggregateOutputType = {
@@ -46,6 +47,7 @@ export type LaborAdmissionSumAggregateOutputType = {
   diastolic: number | null
   pulseRate: number | null
   temperatureC: runtime.Decimal | null
+  hemoglobinGdl: runtime.Decimal | null
 }
 
 export type LaborAdmissionMinAggregateOutputType = {
@@ -65,6 +67,8 @@ export type LaborAdmissionMinAggregateOutputType = {
   diastolic: number | null
   pulseRate: number | null
   temperatureC: runtime.Decimal | null
+  hemoglobinGdl: runtime.Decimal | null
+  diagnosis: string | null
   recordedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -88,6 +92,8 @@ export type LaborAdmissionMaxAggregateOutputType = {
   diastolic: number | null
   pulseRate: number | null
   temperatureC: runtime.Decimal | null
+  hemoglobinGdl: runtime.Decimal | null
+  diagnosis: string | null
   recordedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -111,6 +117,8 @@ export type LaborAdmissionCountAggregateOutputType = {
   diastolic: number
   pulseRate: number
   temperatureC: number
+  hemoglobinGdl: number
+  diagnosis: number
   recordedById: number
   createdAt: number
   updatedAt: number
@@ -128,6 +136,7 @@ export type LaborAdmissionAvgAggregateInputType = {
   diastolic?: true
   pulseRate?: true
   temperatureC?: true
+  hemoglobinGdl?: true
 }
 
 export type LaborAdmissionSumAggregateInputType = {
@@ -139,6 +148,7 @@ export type LaborAdmissionSumAggregateInputType = {
   diastolic?: true
   pulseRate?: true
   temperatureC?: true
+  hemoglobinGdl?: true
 }
 
 export type LaborAdmissionMinAggregateInputType = {
@@ -158,6 +168,8 @@ export type LaborAdmissionMinAggregateInputType = {
   diastolic?: true
   pulseRate?: true
   temperatureC?: true
+  hemoglobinGdl?: true
+  diagnosis?: true
   recordedById?: true
   createdAt?: true
   updatedAt?: true
@@ -181,6 +193,8 @@ export type LaborAdmissionMaxAggregateInputType = {
   diastolic?: true
   pulseRate?: true
   temperatureC?: true
+  hemoglobinGdl?: true
+  diagnosis?: true
   recordedById?: true
   createdAt?: true
   updatedAt?: true
@@ -204,6 +218,8 @@ export type LaborAdmissionCountAggregateInputType = {
   diastolic?: true
   pulseRate?: true
   temperatureC?: true
+  hemoglobinGdl?: true
+  diagnosis?: true
   recordedById?: true
   createdAt?: true
   updatedAt?: true
@@ -314,6 +330,8 @@ export type LaborAdmissionGroupByOutputType = {
   diastolic: number | null
   pulseRate: number | null
   temperatureC: runtime.Decimal | null
+  hemoglobinGdl: runtime.Decimal | null
+  diagnosis: string | null
   recordedById: string
   createdAt: Date
   updatedAt: Date
@@ -360,6 +378,8 @@ export type LaborAdmissionWhereInput = {
   diastolic?: Prisma.IntNullableFilter<"LaborAdmission"> | number | null
   pulseRate?: Prisma.IntNullableFilter<"LaborAdmission"> | number | null
   temperatureC?: Prisma.DecimalNullableFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.DecimalNullableFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.StringNullableFilter<"LaborAdmission"> | string | null
   recordedById?: Prisma.UuidFilter<"LaborAdmission"> | string
   createdAt?: Prisma.DateTimeFilter<"LaborAdmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LaborAdmission"> | Date | string
@@ -386,6 +406,8 @@ export type LaborAdmissionOrderByWithRelationInput = {
   diastolic?: Prisma.SortOrderInput | Prisma.SortOrder
   pulseRate?: Prisma.SortOrderInput | Prisma.SortOrder
   temperatureC?: Prisma.SortOrderInput | Prisma.SortOrder
+  hemoglobinGdl?: Prisma.SortOrderInput | Prisma.SortOrder
+  diagnosis?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -415,6 +437,8 @@ export type LaborAdmissionWhereUniqueInput = Prisma.AtLeast<{
   diastolic?: Prisma.IntNullableFilter<"LaborAdmission"> | number | null
   pulseRate?: Prisma.IntNullableFilter<"LaborAdmission"> | number | null
   temperatureC?: Prisma.DecimalNullableFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.DecimalNullableFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.StringNullableFilter<"LaborAdmission"> | string | null
   recordedById?: Prisma.UuidFilter<"LaborAdmission"> | string
   createdAt?: Prisma.DateTimeFilter<"LaborAdmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LaborAdmission"> | Date | string
@@ -441,6 +465,8 @@ export type LaborAdmissionOrderByWithAggregationInput = {
   diastolic?: Prisma.SortOrderInput | Prisma.SortOrder
   pulseRate?: Prisma.SortOrderInput | Prisma.SortOrder
   temperatureC?: Prisma.SortOrderInput | Prisma.SortOrder
+  hemoglobinGdl?: Prisma.SortOrderInput | Prisma.SortOrder
+  diagnosis?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -472,6 +498,8 @@ export type LaborAdmissionScalarWhereWithAggregatesInput = {
   diastolic?: Prisma.IntNullableWithAggregatesFilter<"LaborAdmission"> | number | null
   pulseRate?: Prisma.IntNullableWithAggregatesFilter<"LaborAdmission"> | number | null
   temperatureC?: Prisma.DecimalNullableWithAggregatesFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.DecimalNullableWithAggregatesFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.StringNullableWithAggregatesFilter<"LaborAdmission"> | string | null
   recordedById?: Prisma.UuidWithAggregatesFilter<"LaborAdmission"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LaborAdmission"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LaborAdmission"> | Date | string
@@ -494,6 +522,8 @@ export type LaborAdmissionCreateInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -519,6 +549,8 @@ export type LaborAdmissionUncheckedCreateInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   recordedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -542,6 +574,8 @@ export type LaborAdmissionUpdateInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -567,6 +601,8 @@ export type LaborAdmissionUncheckedUpdateInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -591,6 +627,8 @@ export type LaborAdmissionCreateManyInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   recordedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -613,6 +651,8 @@ export type LaborAdmissionUpdateManyMutationInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -635,6 +675,8 @@ export type LaborAdmissionUncheckedUpdateManyInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -673,6 +715,8 @@ export type LaborAdmissionCountOrderByAggregateInput = {
   diastolic?: Prisma.SortOrder
   pulseRate?: Prisma.SortOrder
   temperatureC?: Prisma.SortOrder
+  hemoglobinGdl?: Prisma.SortOrder
+  diagnosis?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -688,6 +732,7 @@ export type LaborAdmissionAvgOrderByAggregateInput = {
   diastolic?: Prisma.SortOrder
   pulseRate?: Prisma.SortOrder
   temperatureC?: Prisma.SortOrder
+  hemoglobinGdl?: Prisma.SortOrder
 }
 
 export type LaborAdmissionMaxOrderByAggregateInput = {
@@ -707,6 +752,8 @@ export type LaborAdmissionMaxOrderByAggregateInput = {
   diastolic?: Prisma.SortOrder
   pulseRate?: Prisma.SortOrder
   temperatureC?: Prisma.SortOrder
+  hemoglobinGdl?: Prisma.SortOrder
+  diagnosis?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -730,6 +777,8 @@ export type LaborAdmissionMinOrderByAggregateInput = {
   diastolic?: Prisma.SortOrder
   pulseRate?: Prisma.SortOrder
   temperatureC?: Prisma.SortOrder
+  hemoglobinGdl?: Prisma.SortOrder
+  diagnosis?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -745,6 +794,7 @@ export type LaborAdmissionSumOrderByAggregateInput = {
   diastolic?: Prisma.SortOrder
   pulseRate?: Prisma.SortOrder
   temperatureC?: Prisma.SortOrder
+  hemoglobinGdl?: Prisma.SortOrder
 }
 
 export type LaborAdmissionScalarRelationFilter = {
@@ -868,6 +918,8 @@ export type LaborAdmissionCreateWithoutRecordedByInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -892,6 +944,8 @@ export type LaborAdmissionUncheckedCreateWithoutRecordedByInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -944,6 +998,8 @@ export type LaborAdmissionScalarWhereInput = {
   diastolic?: Prisma.IntNullableFilter<"LaborAdmission"> | number | null
   pulseRate?: Prisma.IntNullableFilter<"LaborAdmission"> | number | null
   temperatureC?: Prisma.DecimalNullableFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.DecimalNullableFilter<"LaborAdmission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.StringNullableFilter<"LaborAdmission"> | string | null
   recordedById?: Prisma.UuidFilter<"LaborAdmission"> | string
   createdAt?: Prisma.DateTimeFilter<"LaborAdmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LaborAdmission"> | Date | string
@@ -966,6 +1022,8 @@ export type LaborAdmissionCreateWithoutEncounterInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -989,6 +1047,8 @@ export type LaborAdmissionUncheckedCreateWithoutEncounterInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   recordedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1028,6 +1088,8 @@ export type LaborAdmissionUpdateWithoutEncounterInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1051,6 +1113,8 @@ export type LaborAdmissionUncheckedUpdateWithoutEncounterInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1074,6 +1138,8 @@ export type LaborAdmissionCreateWithoutMonitoringEntriesInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1098,6 +1164,8 @@ export type LaborAdmissionUncheckedCreateWithoutMonitoringEntriesInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   recordedById: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1136,6 +1204,8 @@ export type LaborAdmissionUpdateWithoutMonitoringEntriesInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1160,6 +1230,8 @@ export type LaborAdmissionUncheckedUpdateWithoutMonitoringEntriesInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1183,6 +1255,8 @@ export type LaborAdmissionCreateManyRecordedByInput = {
   diastolic?: number | null
   pulseRate?: number | null
   temperatureC?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1204,6 +1278,8 @@ export type LaborAdmissionUpdateWithoutRecordedByInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1228,6 +1304,8 @@ export type LaborAdmissionUncheckedUpdateWithoutRecordedByInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1251,6 +1329,8 @@ export type LaborAdmissionUncheckedUpdateManyWithoutRecordedByInput = {
   diastolic?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pulseRate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   temperatureC?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  hemoglobinGdl?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  diagnosis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1304,6 +1384,8 @@ export type LaborAdmissionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   diastolic?: boolean
   pulseRate?: boolean
   temperatureC?: boolean
+  hemoglobinGdl?: boolean
+  diagnosis?: boolean
   recordedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1331,6 +1413,8 @@ export type LaborAdmissionSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   diastolic?: boolean
   pulseRate?: boolean
   temperatureC?: boolean
+  hemoglobinGdl?: boolean
+  diagnosis?: boolean
   recordedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1356,6 +1440,8 @@ export type LaborAdmissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   diastolic?: boolean
   pulseRate?: boolean
   temperatureC?: boolean
+  hemoglobinGdl?: boolean
+  diagnosis?: boolean
   recordedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1381,13 +1467,15 @@ export type LaborAdmissionSelectScalar = {
   diastolic?: boolean
   pulseRate?: boolean
   temperatureC?: boolean
+  hemoglobinGdl?: boolean
+  diagnosis?: boolean
   recordedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type LaborAdmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "encounterId" | "admittedAt" | "gaWeeks" | "onsetOfLabor" | "cervicalDilatationCm" | "cervicalEffacementPct" | "membraneStatus" | "liquor" | "fetalPresentation" | "fetalHeartRate" | "contractionsNote" | "systolic" | "diastolic" | "pulseRate" | "temperatureC" | "recordedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["laborAdmission"]>
+export type LaborAdmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "encounterId" | "admittedAt" | "gaWeeks" | "onsetOfLabor" | "cervicalDilatationCm" | "cervicalEffacementPct" | "membraneStatus" | "liquor" | "fetalPresentation" | "fetalHeartRate" | "contractionsNote" | "systolic" | "diastolic" | "pulseRate" | "temperatureC" | "hemoglobinGdl" | "diagnosis" | "recordedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["laborAdmission"]>
 export type LaborAdmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   encounter?: boolean | Prisma.EncounterDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1427,6 +1515,11 @@ export type $LaborAdmissionPayload<ExtArgs extends runtime.Types.Extensions.Inte
     diastolic: number | null
     pulseRate: number | null
     temperatureC: runtime.Decimal | null
+    /**
+     * Labor follow-up chart header: Hgb (g/dL) and working diagnosis.
+     */
+    hemoglobinGdl: runtime.Decimal | null
+    diagnosis: string | null
     recordedById: string
     createdAt: Date
     updatedAt: Date
@@ -1873,6 +1966,8 @@ export interface LaborAdmissionFieldRefs {
   readonly diastolic: Prisma.FieldRef<"LaborAdmission", 'Int'>
   readonly pulseRate: Prisma.FieldRef<"LaborAdmission", 'Int'>
   readonly temperatureC: Prisma.FieldRef<"LaborAdmission", 'Decimal'>
+  readonly hemoglobinGdl: Prisma.FieldRef<"LaborAdmission", 'Decimal'>
+  readonly diagnosis: Prisma.FieldRef<"LaborAdmission", 'String'>
   readonly recordedById: Prisma.FieldRef<"LaborAdmission", 'String'>
   readonly createdAt: Prisma.FieldRef<"LaborAdmission", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"LaborAdmission", 'DateTime'>

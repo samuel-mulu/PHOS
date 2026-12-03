@@ -274,6 +274,12 @@ export type UserWhereInput = {
   deliverySummaries?: Prisma.DeliverySummaryListRelationFilter
   familyPlanningRecords?: Prisma.FamilyPlanningRecordListRelationFilter
   clinicalMessages?: Prisma.ClinicalMessageListRelationFilter
+  orderedAdmissions?: Prisma.AdmissionListRelationFilter
+  attendingAdmissions?: Prisma.AdmissionListRelationFilter
+  bedAssignments?: Prisma.AdmissionListRelationFilter
+  dischargeOrders?: Prisma.AdmissionListRelationFilter
+  completedDischarges?: Prisma.AdmissionListRelationFilter
+  inpatientObservations?: Prisma.InpatientObservationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -325,6 +331,12 @@ export type UserOrderByWithRelationInput = {
   deliverySummaries?: Prisma.DeliverySummaryOrderByRelationAggregateInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordOrderByRelationAggregateInput
   clinicalMessages?: Prisma.ClinicalMessageOrderByRelationAggregateInput
+  orderedAdmissions?: Prisma.AdmissionOrderByRelationAggregateInput
+  attendingAdmissions?: Prisma.AdmissionOrderByRelationAggregateInput
+  bedAssignments?: Prisma.AdmissionOrderByRelationAggregateInput
+  dischargeOrders?: Prisma.AdmissionOrderByRelationAggregateInput
+  completedDischarges?: Prisma.AdmissionOrderByRelationAggregateInput
+  inpatientObservations?: Prisma.InpatientObservationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -379,6 +391,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   deliverySummaries?: Prisma.DeliverySummaryListRelationFilter
   familyPlanningRecords?: Prisma.FamilyPlanningRecordListRelationFilter
   clinicalMessages?: Prisma.ClinicalMessageListRelationFilter
+  orderedAdmissions?: Prisma.AdmissionListRelationFilter
+  attendingAdmissions?: Prisma.AdmissionListRelationFilter
+  bedAssignments?: Prisma.AdmissionListRelationFilter
+  dischargeOrders?: Prisma.AdmissionListRelationFilter
+  completedDischarges?: Prisma.AdmissionListRelationFilter
+  inpatientObservations?: Prisma.InpatientObservationListRelationFilter
 }, "id" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -465,6 +483,12 @@ export type UserCreateInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -515,6 +539,12 @@ export type UserUncheckedCreateInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUpdateInput = {
@@ -565,6 +595,12 @@ export type UserUpdateInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -615,6 +651,12 @@ export type UserUncheckedUpdateInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1298,6 +1340,96 @@ export type UserUpdateOneRequiredWithoutFamilyPlanningRecordsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFamilyPlanningRecordsInput, Prisma.UserUpdateWithoutFamilyPlanningRecordsInput>, Prisma.UserUncheckedUpdateWithoutFamilyPlanningRecordsInput>
 }
 
+export type UserCreateNestedOneWithoutOrderedAdmissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrderedAdmissionsInput, Prisma.UserUncheckedCreateWithoutOrderedAdmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrderedAdmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAttendingAdmissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAttendingAdmissionsInput, Prisma.UserUncheckedCreateWithoutAttendingAdmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAttendingAdmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutBedAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBedAssignmentsInput, Prisma.UserUncheckedCreateWithoutBedAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBedAssignmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutDischargeOrdersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDischargeOrdersInput, Prisma.UserUncheckedCreateWithoutDischargeOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDischargeOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCompletedDischargesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCompletedDischargesInput, Prisma.UserUncheckedCreateWithoutCompletedDischargesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompletedDischargesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOrderedAdmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrderedAdmissionsInput, Prisma.UserUncheckedCreateWithoutOrderedAdmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrderedAdmissionsInput
+  upsert?: Prisma.UserUpsertWithoutOrderedAdmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrderedAdmissionsInput, Prisma.UserUpdateWithoutOrderedAdmissionsInput>, Prisma.UserUncheckedUpdateWithoutOrderedAdmissionsInput>
+}
+
+export type UserUpdateOneRequiredWithoutAttendingAdmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAttendingAdmissionsInput, Prisma.UserUncheckedCreateWithoutAttendingAdmissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAttendingAdmissionsInput
+  upsert?: Prisma.UserUpsertWithoutAttendingAdmissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAttendingAdmissionsInput, Prisma.UserUpdateWithoutAttendingAdmissionsInput>, Prisma.UserUncheckedUpdateWithoutAttendingAdmissionsInput>
+}
+
+export type UserUpdateOneWithoutBedAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBedAssignmentsInput, Prisma.UserUncheckedCreateWithoutBedAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBedAssignmentsInput
+  upsert?: Prisma.UserUpsertWithoutBedAssignmentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBedAssignmentsInput, Prisma.UserUpdateWithoutBedAssignmentsInput>, Prisma.UserUncheckedUpdateWithoutBedAssignmentsInput>
+}
+
+export type UserUpdateOneWithoutDischargeOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDischargeOrdersInput, Prisma.UserUncheckedCreateWithoutDischargeOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDischargeOrdersInput
+  upsert?: Prisma.UserUpsertWithoutDischargeOrdersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDischargeOrdersInput, Prisma.UserUpdateWithoutDischargeOrdersInput>, Prisma.UserUncheckedUpdateWithoutDischargeOrdersInput>
+}
+
+export type UserUpdateOneWithoutCompletedDischargesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCompletedDischargesInput, Prisma.UserUncheckedCreateWithoutCompletedDischargesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompletedDischargesInput
+  upsert?: Prisma.UserUpsertWithoutCompletedDischargesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCompletedDischargesInput, Prisma.UserUpdateWithoutCompletedDischargesInput>, Prisma.UserUncheckedUpdateWithoutCompletedDischargesInput>
+}
+
+export type UserCreateNestedOneWithoutInpatientObservationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInpatientObservationsInput, Prisma.UserUncheckedCreateWithoutInpatientObservationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInpatientObservationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutInpatientObservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInpatientObservationsInput, Prisma.UserUncheckedCreateWithoutInpatientObservationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInpatientObservationsInput
+  upsert?: Prisma.UserUpsertWithoutInpatientObservationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInpatientObservationsInput, Prisma.UserUpdateWithoutInpatientObservationsInput>, Prisma.UserUncheckedUpdateWithoutInpatientObservationsInput>
+}
+
 export type UserCreateWithoutRefreshSessionsInput = {
   id?: string
   email: string
@@ -1345,6 +1477,12 @@ export type UserCreateWithoutRefreshSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRefreshSessionsInput = {
@@ -1394,6 +1532,12 @@ export type UserUncheckedCreateWithoutRefreshSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRefreshSessionsInput = {
@@ -1459,6 +1603,12 @@ export type UserUpdateWithoutRefreshSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshSessionsInput = {
@@ -1508,6 +1658,12 @@ export type UserUncheckedUpdateWithoutRefreshSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutDepartmentInput = {
@@ -1557,6 +1713,12 @@ export type UserCreateWithoutDepartmentInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutDepartmentInput = {
@@ -1606,6 +1768,12 @@ export type UserUncheckedCreateWithoutDepartmentInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutDepartmentInput = {
@@ -1699,6 +1867,12 @@ export type UserCreateWithoutCreatedPatientsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPatientsInput = {
@@ -1748,6 +1922,12 @@ export type UserUncheckedCreateWithoutCreatedPatientsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPatientsInput = {
@@ -1813,6 +1993,12 @@ export type UserUpdateWithoutCreatedPatientsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPatientsInput = {
@@ -1862,6 +2048,12 @@ export type UserUncheckedUpdateWithoutCreatedPatientsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedEncountersInput = {
@@ -1911,6 +2103,12 @@ export type UserCreateWithoutCreatedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedEncountersInput = {
@@ -1960,6 +2158,12 @@ export type UserUncheckedCreateWithoutCreatedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedEncountersInput = {
@@ -2014,6 +2218,12 @@ export type UserCreateWithoutAssignedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedEncountersInput = {
@@ -2063,6 +2273,12 @@ export type UserUncheckedCreateWithoutAssignedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedEncountersInput = {
@@ -2128,6 +2344,12 @@ export type UserUpdateWithoutCreatedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedEncountersInput = {
@@ -2177,6 +2399,12 @@ export type UserUncheckedUpdateWithoutCreatedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutAssignedEncountersInput = {
@@ -2237,6 +2465,12 @@ export type UserUpdateWithoutAssignedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedEncountersInput = {
@@ -2286,6 +2520,12 @@ export type UserUncheckedUpdateWithoutAssignedEncountersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedAppointmentsInput = {
@@ -2335,6 +2575,12 @@ export type UserCreateWithoutCreatedAppointmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedAppointmentsInput = {
@@ -2384,6 +2630,12 @@ export type UserUncheckedCreateWithoutCreatedAppointmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedAppointmentsInput = {
@@ -2449,6 +2701,12 @@ export type UserUpdateWithoutCreatedAppointmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedAppointmentsInput = {
@@ -2498,6 +2756,12 @@ export type UserUncheckedUpdateWithoutCreatedAppointmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutAssignedQueuesInput = {
@@ -2547,6 +2811,12 @@ export type UserCreateWithoutAssignedQueuesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedQueuesInput = {
@@ -2596,6 +2866,12 @@ export type UserUncheckedCreateWithoutAssignedQueuesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedQueuesInput = {
@@ -2661,6 +2937,12 @@ export type UserUpdateWithoutAssignedQueuesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedQueuesInput = {
@@ -2710,6 +2992,12 @@ export type UserUncheckedUpdateWithoutAssignedQueuesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedTriagesInput = {
@@ -2759,6 +3047,12 @@ export type UserCreateWithoutRecordedTriagesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedTriagesInput = {
@@ -2808,6 +3102,12 @@ export type UserUncheckedCreateWithoutRecordedTriagesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedTriagesInput = {
@@ -2873,6 +3173,12 @@ export type UserUpdateWithoutRecordedTriagesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedTriagesInput = {
@@ -2922,6 +3228,12 @@ export type UserUncheckedUpdateWithoutRecordedTriagesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutConsultationsInput = {
@@ -2971,6 +3283,12 @@ export type UserCreateWithoutConsultationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutConsultationsInput = {
@@ -3020,6 +3338,12 @@ export type UserUncheckedCreateWithoutConsultationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutConsultationsInput = {
@@ -3085,6 +3409,12 @@ export type UserUpdateWithoutConsultationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConsultationsInput = {
@@ -3134,6 +3464,12 @@ export type UserUncheckedUpdateWithoutConsultationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutDiagnosesInput = {
@@ -3183,6 +3519,12 @@ export type UserCreateWithoutDiagnosesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutDiagnosesInput = {
@@ -3232,6 +3574,12 @@ export type UserUncheckedCreateWithoutDiagnosesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutDiagnosesInput = {
@@ -3297,6 +3645,12 @@ export type UserUpdateWithoutDiagnosesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDiagnosesInput = {
@@ -3346,6 +3700,12 @@ export type UserUncheckedUpdateWithoutDiagnosesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -3395,6 +3755,12 @@ export type UserCreateWithoutAuditLogsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -3444,6 +3810,12 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -3509,6 +3881,12 @@ export type UserUpdateWithoutAuditLogsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -3558,6 +3936,12 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutOrderedLabOrdersInput = {
@@ -3607,6 +3991,12 @@ export type UserCreateWithoutOrderedLabOrdersInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutOrderedLabOrdersInput = {
@@ -3656,6 +4046,12 @@ export type UserUncheckedCreateWithoutOrderedLabOrdersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutOrderedLabOrdersInput = {
@@ -3721,6 +4117,12 @@ export type UserUpdateWithoutOrderedLabOrdersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrderedLabOrdersInput = {
@@ -3770,6 +4172,12 @@ export type UserUncheckedUpdateWithoutOrderedLabOrdersInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutClinicalMessagesInput = {
@@ -3819,6 +4227,12 @@ export type UserCreateWithoutClinicalMessagesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutClinicalMessagesInput = {
@@ -3868,6 +4282,12 @@ export type UserUncheckedCreateWithoutClinicalMessagesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutClinicalMessagesInput = {
@@ -3933,6 +4353,12 @@ export type UserUpdateWithoutClinicalMessagesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClinicalMessagesInput = {
@@ -3982,6 +4408,12 @@ export type UserUncheckedUpdateWithoutClinicalMessagesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutEnteredLabResultsInput = {
@@ -4031,6 +4463,12 @@ export type UserCreateWithoutEnteredLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutEnteredLabResultsInput = {
@@ -4080,6 +4518,12 @@ export type UserUncheckedCreateWithoutEnteredLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutEnteredLabResultsInput = {
@@ -4134,6 +4578,12 @@ export type UserCreateWithoutVerifiedLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedLabResultsInput = {
@@ -4183,6 +4633,12 @@ export type UserUncheckedCreateWithoutVerifiedLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedLabResultsInput = {
@@ -4248,6 +4704,12 @@ export type UserUpdateWithoutEnteredLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnteredLabResultsInput = {
@@ -4297,6 +4759,12 @@ export type UserUncheckedUpdateWithoutEnteredLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutVerifiedLabResultsInput = {
@@ -4357,6 +4825,12 @@ export type UserUpdateWithoutVerifiedLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedLabResultsInput = {
@@ -4406,6 +4880,12 @@ export type UserUncheckedUpdateWithoutVerifiedLabResultsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutPrescriptionsInput = {
@@ -4455,6 +4935,12 @@ export type UserCreateWithoutPrescriptionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPrescriptionsInput = {
@@ -4504,6 +4990,12 @@ export type UserUncheckedCreateWithoutPrescriptionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPrescriptionsInput = {
@@ -4569,6 +5061,12 @@ export type UserUpdateWithoutPrescriptionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPrescriptionsInput = {
@@ -4618,6 +5116,12 @@ export type UserUncheckedUpdateWithoutPrescriptionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutInventoryMovementsInput = {
@@ -4667,6 +5171,12 @@ export type UserCreateWithoutInventoryMovementsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutInventoryMovementsInput = {
@@ -4716,6 +5226,12 @@ export type UserUncheckedCreateWithoutInventoryMovementsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutInventoryMovementsInput = {
@@ -4781,6 +5297,12 @@ export type UserUpdateWithoutInventoryMovementsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInventoryMovementsInput = {
@@ -4830,6 +5352,12 @@ export type UserUncheckedUpdateWithoutInventoryMovementsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutDispensingsInput = {
@@ -4879,6 +5407,12 @@ export type UserCreateWithoutDispensingsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutDispensingsInput = {
@@ -4928,6 +5462,12 @@ export type UserUncheckedCreateWithoutDispensingsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutDispensingsInput = {
@@ -4993,6 +5533,12 @@ export type UserUpdateWithoutDispensingsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDispensingsInput = {
@@ -5042,6 +5588,12 @@ export type UserUncheckedUpdateWithoutDispensingsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutIssuedInvoicesInput = {
@@ -5091,6 +5643,12 @@ export type UserCreateWithoutIssuedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
@@ -5140,6 +5698,12 @@ export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutIssuedInvoicesInput = {
@@ -5194,6 +5758,12 @@ export type UserCreateWithoutFreeRequestedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFreeRequestedInvoicesInput = {
@@ -5243,6 +5813,12 @@ export type UserUncheckedCreateWithoutFreeRequestedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFreeRequestedInvoicesInput = {
@@ -5308,6 +5884,12 @@ export type UserUpdateWithoutIssuedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
@@ -5357,6 +5939,12 @@ export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutFreeRequestedInvoicesInput = {
@@ -5417,6 +6005,12 @@ export type UserUpdateWithoutFreeRequestedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFreeRequestedInvoicesInput = {
@@ -5466,6 +6060,12 @@ export type UserUncheckedUpdateWithoutFreeRequestedInvoicesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutInvoiceAdjustmentsInput = {
@@ -5515,6 +6115,12 @@ export type UserCreateWithoutInvoiceAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceAdjustmentsInput = {
@@ -5564,6 +6170,12 @@ export type UserUncheckedCreateWithoutInvoiceAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceAdjustmentsInput = {
@@ -5618,6 +6230,12 @@ export type UserCreateWithoutRequestedAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
@@ -5667,6 +6285,12 @@ export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedAdjustmentsInput = {
@@ -5732,6 +6356,12 @@ export type UserUpdateWithoutInvoiceAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceAdjustmentsInput = {
@@ -5781,6 +6411,12 @@ export type UserUncheckedUpdateWithoutInvoiceAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutRequestedAdjustmentsInput = {
@@ -5841,6 +6477,12 @@ export type UserUpdateWithoutRequestedAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
@@ -5890,6 +6532,12 @@ export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedPaymentsInput = {
@@ -5939,6 +6587,12 @@ export type UserCreateWithoutRecordedPaymentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedPaymentsInput = {
@@ -5988,6 +6642,12 @@ export type UserUncheckedCreateWithoutRecordedPaymentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedPaymentsInput = {
@@ -6053,6 +6713,12 @@ export type UserUpdateWithoutRecordedPaymentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedPaymentsInput = {
@@ -6102,6 +6768,12 @@ export type UserUncheckedUpdateWithoutRecordedPaymentsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutIssuedRefundsInput = {
@@ -6151,6 +6823,12 @@ export type UserCreateWithoutIssuedRefundsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutIssuedRefundsInput = {
@@ -6200,6 +6878,12 @@ export type UserUncheckedCreateWithoutIssuedRefundsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutIssuedRefundsInput = {
@@ -6265,6 +6949,12 @@ export type UserUpdateWithoutIssuedRefundsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIssuedRefundsInput = {
@@ -6314,6 +7004,12 @@ export type UserUncheckedUpdateWithoutIssuedRefundsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedExpensesInput = {
@@ -6363,6 +7059,12 @@ export type UserCreateWithoutRecordedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedExpensesInput = {
@@ -6412,6 +7114,12 @@ export type UserUncheckedCreateWithoutRecordedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedExpensesInput = {
@@ -6466,6 +7174,12 @@ export type UserCreateWithoutVoidedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVoidedExpensesInput = {
@@ -6515,6 +7229,12 @@ export type UserUncheckedCreateWithoutVoidedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVoidedExpensesInput = {
@@ -6580,6 +7300,12 @@ export type UserUpdateWithoutRecordedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
@@ -6629,6 +7355,12 @@ export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutVoidedExpensesInput = {
@@ -6689,6 +7421,12 @@ export type UserUpdateWithoutVoidedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVoidedExpensesInput = {
@@ -6738,6 +7476,12 @@ export type UserUncheckedUpdateWithoutVoidedExpensesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedOtherIncomesInput = {
@@ -6787,6 +7531,12 @@ export type UserCreateWithoutRecordedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedOtherIncomesInput = {
@@ -6836,6 +7586,12 @@ export type UserUncheckedCreateWithoutRecordedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedOtherIncomesInput = {
@@ -6890,6 +7646,12 @@ export type UserCreateWithoutVoidedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVoidedOtherIncomesInput = {
@@ -6939,6 +7701,12 @@ export type UserUncheckedCreateWithoutVoidedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVoidedOtherIncomesInput = {
@@ -7004,6 +7772,12 @@ export type UserUpdateWithoutRecordedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedOtherIncomesInput = {
@@ -7053,6 +7827,12 @@ export type UserUncheckedUpdateWithoutRecordedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutVoidedOtherIncomesInput = {
@@ -7113,6 +7893,12 @@ export type UserUpdateWithoutVoidedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVoidedOtherIncomesInput = {
@@ -7162,6 +7948,12 @@ export type UserUncheckedUpdateWithoutVoidedOtherIncomesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCashSessionsInput = {
@@ -7211,6 +8003,12 @@ export type UserCreateWithoutCashSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCashSessionsInput = {
@@ -7260,6 +8058,12 @@ export type UserUncheckedCreateWithoutCashSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCashSessionsInput = {
@@ -7325,6 +8129,12 @@ export type UserUpdateWithoutCashSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCashSessionsInput = {
@@ -7374,6 +8184,12 @@ export type UserUncheckedUpdateWithoutCashSessionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -7423,6 +8239,12 @@ export type UserCreateWithoutNotificationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -7472,6 +8294,12 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -7537,6 +8365,12 @@ export type UserUpdateWithoutNotificationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -7586,6 +8420,12 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutObstetricHistoriesInput = {
@@ -7635,6 +8475,12 @@ export type UserCreateWithoutObstetricHistoriesInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutObstetricHistoriesInput = {
@@ -7684,6 +8530,12 @@ export type UserUncheckedCreateWithoutObstetricHistoriesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutObstetricHistoriesInput = {
@@ -7749,6 +8601,12 @@ export type UserUpdateWithoutObstetricHistoriesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutObstetricHistoriesInput = {
@@ -7798,6 +8656,12 @@ export type UserUncheckedUpdateWithoutObstetricHistoriesInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutAncVisitsInput = {
@@ -7847,6 +8711,12 @@ export type UserCreateWithoutAncVisitsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAncVisitsInput = {
@@ -7896,6 +8766,12 @@ export type UserUncheckedCreateWithoutAncVisitsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAncVisitsInput = {
@@ -7961,6 +8837,12 @@ export type UserUpdateWithoutAncVisitsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAncVisitsInput = {
@@ -8010,6 +8892,12 @@ export type UserUncheckedUpdateWithoutAncVisitsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutLaborAdmissionsInput = {
@@ -8059,6 +8947,12 @@ export type UserCreateWithoutLaborAdmissionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutLaborAdmissionsInput = {
@@ -8108,6 +9002,12 @@ export type UserUncheckedCreateWithoutLaborAdmissionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutLaborAdmissionsInput = {
@@ -8173,6 +9073,12 @@ export type UserUpdateWithoutLaborAdmissionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLaborAdmissionsInput = {
@@ -8222,6 +9128,12 @@ export type UserUncheckedUpdateWithoutLaborAdmissionsInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutLaborMonitoringInput = {
@@ -8271,6 +9183,12 @@ export type UserCreateWithoutLaborMonitoringInput = {
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutLaborMonitoringInput = {
@@ -8320,6 +9238,12 @@ export type UserUncheckedCreateWithoutLaborMonitoringInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutLaborMonitoringInput = {
@@ -8385,6 +9309,12 @@ export type UserUpdateWithoutLaborMonitoringInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLaborMonitoringInput = {
@@ -8434,6 +9364,12 @@ export type UserUncheckedUpdateWithoutLaborMonitoringInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutDeliverySummariesInput = {
@@ -8483,6 +9419,12 @@ export type UserCreateWithoutDeliverySummariesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutDeliverySummariesInput = {
@@ -8532,6 +9474,12 @@ export type UserUncheckedCreateWithoutDeliverySummariesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutDeliverySummariesInput = {
@@ -8597,6 +9545,12 @@ export type UserUpdateWithoutDeliverySummariesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDeliverySummariesInput = {
@@ -8646,6 +9600,12 @@ export type UserUncheckedUpdateWithoutDeliverySummariesInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFamilyPlanningRecordsInput = {
@@ -8695,6 +9655,12 @@ export type UserCreateWithoutFamilyPlanningRecordsInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
   deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFamilyPlanningRecordsInput = {
@@ -8744,6 +9710,12 @@ export type UserUncheckedCreateWithoutFamilyPlanningRecordsInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
   deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFamilyPlanningRecordsInput = {
@@ -8809,6 +9781,12 @@ export type UserUpdateWithoutFamilyPlanningRecordsInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFamilyPlanningRecordsInput = {
@@ -8858,6 +9836,1428 @@ export type UserUncheckedUpdateWithoutFamilyPlanningRecordsInput = {
   laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserCreateWithoutOrderedAdmissionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutOrderedAdmissionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientUncheckedCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageUncheckedCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationUncheckedCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingUncheckedCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionUncheckedCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitUncheckedCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutOrderedAdmissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrderedAdmissionsInput, Prisma.UserUncheckedCreateWithoutOrderedAdmissionsInput>
+}
+
+export type UserCreateWithoutAttendingAdmissionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutAttendingAdmissionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientUncheckedCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageUncheckedCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationUncheckedCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingUncheckedCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionUncheckedCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitUncheckedCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutAttendingAdmissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAttendingAdmissionsInput, Prisma.UserUncheckedCreateWithoutAttendingAdmissionsInput>
+}
+
+export type UserCreateWithoutBedAssignmentsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutBedAssignmentsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientUncheckedCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageUncheckedCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationUncheckedCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingUncheckedCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionUncheckedCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitUncheckedCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutBedAssignmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBedAssignmentsInput, Prisma.UserUncheckedCreateWithoutBedAssignmentsInput>
+}
+
+export type UserCreateWithoutDischargeOrdersInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutDischargeOrdersInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientUncheckedCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageUncheckedCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationUncheckedCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingUncheckedCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionUncheckedCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitUncheckedCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutDischargeOrdersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDischargeOrdersInput, Prisma.UserUncheckedCreateWithoutDischargeOrdersInput>
+}
+
+export type UserCreateWithoutCompletedDischargesInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  inpatientObservations?: Prisma.InpatientObservationCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutCompletedDischargesInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientUncheckedCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageUncheckedCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationUncheckedCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingUncheckedCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionUncheckedCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitUncheckedCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutCompletedDischargesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCompletedDischargesInput, Prisma.UserUncheckedCreateWithoutCompletedDischargesInput>
+}
+
+export type UserUpsertWithoutOrderedAdmissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOrderedAdmissionsInput, Prisma.UserUncheckedUpdateWithoutOrderedAdmissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrderedAdmissionsInput, Prisma.UserUncheckedCreateWithoutOrderedAdmissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOrderedAdmissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOrderedAdmissionsInput, Prisma.UserUncheckedUpdateWithoutOrderedAdmissionsInput>
+}
+
+export type UserUpdateWithoutOrderedAdmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOrderedAdmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUncheckedUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUncheckedUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUncheckedUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUncheckedUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUncheckedUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUpsertWithoutAttendingAdmissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAttendingAdmissionsInput, Prisma.UserUncheckedUpdateWithoutAttendingAdmissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAttendingAdmissionsInput, Prisma.UserUncheckedCreateWithoutAttendingAdmissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAttendingAdmissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAttendingAdmissionsInput, Prisma.UserUncheckedUpdateWithoutAttendingAdmissionsInput>
+}
+
+export type UserUpdateWithoutAttendingAdmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAttendingAdmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUncheckedUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUncheckedUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUncheckedUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUncheckedUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUncheckedUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUpsertWithoutBedAssignmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBedAssignmentsInput, Prisma.UserUncheckedUpdateWithoutBedAssignmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBedAssignmentsInput, Prisma.UserUncheckedCreateWithoutBedAssignmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBedAssignmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBedAssignmentsInput, Prisma.UserUncheckedUpdateWithoutBedAssignmentsInput>
+}
+
+export type UserUpdateWithoutBedAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBedAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUncheckedUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUncheckedUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUncheckedUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUncheckedUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUncheckedUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUpsertWithoutDischargeOrdersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDischargeOrdersInput, Prisma.UserUncheckedUpdateWithoutDischargeOrdersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDischargeOrdersInput, Prisma.UserUncheckedCreateWithoutDischargeOrdersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDischargeOrdersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDischargeOrdersInput, Prisma.UserUncheckedUpdateWithoutDischargeOrdersInput>
+}
+
+export type UserUpdateWithoutDischargeOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDischargeOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUncheckedUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUncheckedUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUncheckedUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUncheckedUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUncheckedUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUpsertWithoutCompletedDischargesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCompletedDischargesInput, Prisma.UserUncheckedUpdateWithoutCompletedDischargesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCompletedDischargesInput, Prisma.UserUncheckedCreateWithoutCompletedDischargesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCompletedDischargesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCompletedDischargesInput, Prisma.UserUncheckedUpdateWithoutCompletedDischargesInput>
+}
+
+export type UserUpdateWithoutCompletedDischargesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCompletedDischargesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUncheckedUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUncheckedUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUncheckedUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUncheckedUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUncheckedUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserCreateWithoutInpatientObservationsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionCreateNestedManyWithoutDischargedByInput
+}
+
+export type UserUncheckedCreateWithoutInpatientObservationsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  firstName: string
+  lastName: string
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  departmentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  createdPatients?: Prisma.PatientUncheckedCreateNestedManyWithoutCreatedByInput
+  createdEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedEncounters?: Prisma.EncounterUncheckedCreateNestedManyWithoutAssignedDoctorInput
+  assignedQueues?: Prisma.QueueEntryUncheckedCreateNestedManyWithoutAssignedToInput
+  recordedTriages?: Prisma.TriageUncheckedCreateNestedManyWithoutRecordedByInput
+  consultations?: Prisma.ConsultationUncheckedCreateNestedManyWithoutDoctorInput
+  diagnoses?: Prisma.DiagnosisUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+  enteredLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutEnteredByInput
+  verifiedLabResults?: Prisma.LabResultUncheckedCreateNestedManyWithoutVerifiedByInput
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutDoctorInput
+  dispensings?: Prisma.DispensingUncheckedCreateNestedManyWithoutPharmacistInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutPerformedByInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutFreeRequestedByInput
+  issuedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedCreateNestedManyWithoutVoidedByInput
+  cashSessions?: Prisma.CashSessionUncheckedCreateNestedManyWithoutCashierInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  createdAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCreatedByInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedCreateNestedManyWithoutRecordedByInput
+  ancVisits?: Prisma.AncVisitUncheckedCreateNestedManyWithoutRecordedByInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedCreateNestedManyWithoutRecordedByInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedCreateNestedManyWithoutRecordedByInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedCreateNestedManyWithoutAuthorInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutOrderedByInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAttendingDoctorInput
+  bedAssignments?: Prisma.AdmissionUncheckedCreateNestedManyWithoutAdmittedByInput
+  dischargeOrders?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargeOrderedByInput
+  completedDischarges?: Prisma.AdmissionUncheckedCreateNestedManyWithoutDischargedByInput
+}
+
+export type UserCreateOrConnectWithoutInpatientObservationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInpatientObservationsInput, Prisma.UserUncheckedCreateWithoutInpatientObservationsInput>
+}
+
+export type UserUpsertWithoutInpatientObservationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInpatientObservationsInput, Prisma.UserUncheckedUpdateWithoutInpatientObservationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInpatientObservationsInput, Prisma.UserUncheckedCreateWithoutInpatientObservationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInpatientObservationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInpatientObservationsInput, Prisma.UserUncheckedUpdateWithoutInpatientObservationsInput>
+}
+
+export type UserUpdateWithoutInpatientObservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInpatientObservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdPatients?: Prisma.PatientUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedEncounters?: Prisma.EncounterUncheckedUpdateManyWithoutAssignedDoctorNestedInput
+  assignedQueues?: Prisma.QueueEntryUncheckedUpdateManyWithoutAssignedToNestedInput
+  recordedTriages?: Prisma.TriageUncheckedUpdateManyWithoutRecordedByNestedInput
+  consultations?: Prisma.ConsultationUncheckedUpdateManyWithoutDoctorNestedInput
+  diagnoses?: Prisma.DiagnosisUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  orderedLabOrders?: Prisma.LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+  enteredLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutEnteredByNestedInput
+  verifiedLabResults?: Prisma.LabResultUncheckedUpdateManyWithoutVerifiedByNestedInput
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutDoctorNestedInput
+  dispensings?: Prisma.DispensingUncheckedUpdateManyWithoutPharmacistNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutPerformedByNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  invoiceAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  requestedAdjustments?: Prisma.InvoiceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  freeRequestedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutFreeRequestedByNestedInput
+  issuedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  recordedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  voidedOtherIncomes?: Prisma.OtherIncomeUncheckedUpdateManyWithoutVoidedByNestedInput
+  cashSessions?: Prisma.CashSessionUncheckedUpdateManyWithoutCashierNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  createdAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  obstetricHistories?: Prisma.ObstetricHistoryUncheckedUpdateManyWithoutRecordedByNestedInput
+  ancVisits?: Prisma.AncVisitUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborAdmissions?: Prisma.LaborAdmissionUncheckedUpdateManyWithoutRecordedByNestedInput
+  laborMonitoring?: Prisma.LaborMonitoringEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
+  familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
 }
 
 export type UserCreateManyDepartmentInput = {
@@ -8921,6 +11321,12 @@ export type UserUpdateWithoutDepartmentInput = {
   deliverySummaries?: Prisma.DeliverySummaryUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDepartmentInput = {
@@ -8970,6 +11376,12 @@ export type UserUncheckedUpdateWithoutDepartmentInput = {
   deliverySummaries?: Prisma.DeliverySummaryUncheckedUpdateManyWithoutRecordedByNestedInput
   familyPlanningRecords?: Prisma.FamilyPlanningRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   clinicalMessages?: Prisma.ClinicalMessageUncheckedUpdateManyWithoutAuthorNestedInput
+  orderedAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutOrderedByNestedInput
+  attendingAdmissions?: Prisma.AdmissionUncheckedUpdateManyWithoutAttendingDoctorNestedInput
+  bedAssignments?: Prisma.AdmissionUncheckedUpdateManyWithoutAdmittedByNestedInput
+  dischargeOrders?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargeOrderedByNestedInput
+  completedDischarges?: Prisma.AdmissionUncheckedUpdateManyWithoutDischargedByNestedInput
+  inpatientObservations?: Prisma.InpatientObservationUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutDepartmentInput = {
@@ -9027,6 +11439,12 @@ export type UserCountOutputType = {
   deliverySummaries: number
   familyPlanningRecords: number
   clinicalMessages: number
+  orderedAdmissions: number
+  attendingAdmissions: number
+  bedAssignments: number
+  dischargeOrders: number
+  completedDischarges: number
+  inpatientObservations: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9065,6 +11483,12 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   deliverySummaries?: boolean | UserCountOutputTypeCountDeliverySummariesArgs
   familyPlanningRecords?: boolean | UserCountOutputTypeCountFamilyPlanningRecordsArgs
   clinicalMessages?: boolean | UserCountOutputTypeCountClinicalMessagesArgs
+  orderedAdmissions?: boolean | UserCountOutputTypeCountOrderedAdmissionsArgs
+  attendingAdmissions?: boolean | UserCountOutputTypeCountAttendingAdmissionsArgs
+  bedAssignments?: boolean | UserCountOutputTypeCountBedAssignmentsArgs
+  dischargeOrders?: boolean | UserCountOutputTypeCountDischargeOrdersArgs
+  completedDischarges?: boolean | UserCountOutputTypeCountCompletedDischargesArgs
+  inpatientObservations?: boolean | UserCountOutputTypeCountInpatientObservationsArgs
 }
 
 /**
@@ -9322,6 +11746,48 @@ export type UserCountOutputTypeCountClinicalMessagesArgs<ExtArgs extends runtime
   where?: Prisma.ClinicalMessageWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOrderedAdmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAttendingAdmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBedAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDischargeOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCompletedDischargesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdmissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInpatientObservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InpatientObservationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -9372,6 +11838,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   deliverySummaries?: boolean | Prisma.User$deliverySummariesArgs<ExtArgs>
   familyPlanningRecords?: boolean | Prisma.User$familyPlanningRecordsArgs<ExtArgs>
   clinicalMessages?: boolean | Prisma.User$clinicalMessagesArgs<ExtArgs>
+  orderedAdmissions?: boolean | Prisma.User$orderedAdmissionsArgs<ExtArgs>
+  attendingAdmissions?: boolean | Prisma.User$attendingAdmissionsArgs<ExtArgs>
+  bedAssignments?: boolean | Prisma.User$bedAssignmentsArgs<ExtArgs>
+  dischargeOrders?: boolean | Prisma.User$dischargeOrdersArgs<ExtArgs>
+  completedDischarges?: boolean | Prisma.User$completedDischargesArgs<ExtArgs>
+  inpatientObservations?: boolean | Prisma.User$inpatientObservationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -9460,6 +11932,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   deliverySummaries?: boolean | Prisma.User$deliverySummariesArgs<ExtArgs>
   familyPlanningRecords?: boolean | Prisma.User$familyPlanningRecordsArgs<ExtArgs>
   clinicalMessages?: boolean | Prisma.User$clinicalMessagesArgs<ExtArgs>
+  orderedAdmissions?: boolean | Prisma.User$orderedAdmissionsArgs<ExtArgs>
+  attendingAdmissions?: boolean | Prisma.User$attendingAdmissionsArgs<ExtArgs>
+  bedAssignments?: boolean | Prisma.User$bedAssignmentsArgs<ExtArgs>
+  dischargeOrders?: boolean | Prisma.User$dischargeOrdersArgs<ExtArgs>
+  completedDischarges?: boolean | Prisma.User$completedDischargesArgs<ExtArgs>
+  inpatientObservations?: boolean | Prisma.User$inpatientObservationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9508,6 +11986,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     deliverySummaries: Prisma.$DeliverySummaryPayload<ExtArgs>[]
     familyPlanningRecords: Prisma.$FamilyPlanningRecordPayload<ExtArgs>[]
     clinicalMessages: Prisma.$ClinicalMessagePayload<ExtArgs>[]
+    orderedAdmissions: Prisma.$AdmissionPayload<ExtArgs>[]
+    attendingAdmissions: Prisma.$AdmissionPayload<ExtArgs>[]
+    bedAssignments: Prisma.$AdmissionPayload<ExtArgs>[]
+    dischargeOrders: Prisma.$AdmissionPayload<ExtArgs>[]
+    completedDischarges: Prisma.$AdmissionPayload<ExtArgs>[]
+    inpatientObservations: Prisma.$InpatientObservationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -9952,6 +12436,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   deliverySummaries<T extends Prisma.User$deliverySummariesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$deliverySummariesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeliverySummaryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   familyPlanningRecords<T extends Prisma.User$familyPlanningRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$familyPlanningRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FamilyPlanningRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clinicalMessages<T extends Prisma.User$clinicalMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clinicalMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orderedAdmissions<T extends Prisma.User$orderedAdmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$orderedAdmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  attendingAdmissions<T extends Prisma.User$attendingAdmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendingAdmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bedAssignments<T extends Prisma.User$bedAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bedAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dischargeOrders<T extends Prisma.User$dischargeOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dischargeOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  completedDischarges<T extends Prisma.User$completedDischargesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$completedDischargesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inpatientObservations<T extends Prisma.User$inpatientObservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inpatientObservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InpatientObservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11250,6 +13740,150 @@ export type User$clinicalMessagesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ClinicalMessageScalarFieldEnum | Prisma.ClinicalMessageScalarFieldEnum[]
+}
+
+/**
+ * User.orderedAdmissions
+ */
+export type User$orderedAdmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Admission
+   */
+  select?: Prisma.AdmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Admission
+   */
+  omit?: Prisma.AdmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionInclude<ExtArgs> | null
+  where?: Prisma.AdmissionWhereInput
+  orderBy?: Prisma.AdmissionOrderByWithRelationInput | Prisma.AdmissionOrderByWithRelationInput[]
+  cursor?: Prisma.AdmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdmissionScalarFieldEnum | Prisma.AdmissionScalarFieldEnum[]
+}
+
+/**
+ * User.attendingAdmissions
+ */
+export type User$attendingAdmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Admission
+   */
+  select?: Prisma.AdmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Admission
+   */
+  omit?: Prisma.AdmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionInclude<ExtArgs> | null
+  where?: Prisma.AdmissionWhereInput
+  orderBy?: Prisma.AdmissionOrderByWithRelationInput | Prisma.AdmissionOrderByWithRelationInput[]
+  cursor?: Prisma.AdmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdmissionScalarFieldEnum | Prisma.AdmissionScalarFieldEnum[]
+}
+
+/**
+ * User.bedAssignments
+ */
+export type User$bedAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Admission
+   */
+  select?: Prisma.AdmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Admission
+   */
+  omit?: Prisma.AdmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionInclude<ExtArgs> | null
+  where?: Prisma.AdmissionWhereInput
+  orderBy?: Prisma.AdmissionOrderByWithRelationInput | Prisma.AdmissionOrderByWithRelationInput[]
+  cursor?: Prisma.AdmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdmissionScalarFieldEnum | Prisma.AdmissionScalarFieldEnum[]
+}
+
+/**
+ * User.dischargeOrders
+ */
+export type User$dischargeOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Admission
+   */
+  select?: Prisma.AdmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Admission
+   */
+  omit?: Prisma.AdmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionInclude<ExtArgs> | null
+  where?: Prisma.AdmissionWhereInput
+  orderBy?: Prisma.AdmissionOrderByWithRelationInput | Prisma.AdmissionOrderByWithRelationInput[]
+  cursor?: Prisma.AdmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdmissionScalarFieldEnum | Prisma.AdmissionScalarFieldEnum[]
+}
+
+/**
+ * User.completedDischarges
+ */
+export type User$completedDischargesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Admission
+   */
+  select?: Prisma.AdmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Admission
+   */
+  omit?: Prisma.AdmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionInclude<ExtArgs> | null
+  where?: Prisma.AdmissionWhereInput
+  orderBy?: Prisma.AdmissionOrderByWithRelationInput | Prisma.AdmissionOrderByWithRelationInput[]
+  cursor?: Prisma.AdmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdmissionScalarFieldEnum | Prisma.AdmissionScalarFieldEnum[]
+}
+
+/**
+ * User.inpatientObservations
+ */
+export type User$inpatientObservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InpatientObservation
+   */
+  select?: Prisma.InpatientObservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InpatientObservation
+   */
+  omit?: Prisma.InpatientObservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InpatientObservationInclude<ExtArgs> | null
+  where?: Prisma.InpatientObservationWhereInput
+  orderBy?: Prisma.InpatientObservationOrderByWithRelationInput | Prisma.InpatientObservationOrderByWithRelationInput[]
+  cursor?: Prisma.InpatientObservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InpatientObservationScalarFieldEnum | Prisma.InpatientObservationScalarFieldEnum[]
 }
 
 /**

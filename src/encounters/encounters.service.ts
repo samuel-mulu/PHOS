@@ -25,8 +25,13 @@ import {
   NurseReturnDto,
   PaymentRequestDto,
 } from "./dto/encounter.dto";
-import { ENCOUNTER_TRANSITIONS, STATION_STATUS } from "./encounter-state";
+import {
+  ENCOUNTER_TRANSITIONS,
+  STATION_STATUS,
+  isInpatientStatus,
+} from "./encounter-state";
 import { nextVisitNumber } from "./visit-number";
+import { closeVisitTx } from "./close-visit";
 import { invoiceDueNow } from "../common/domain/finance";
 
 @Injectable()
@@ -94,9 +99,31 @@ export class EncountersService {
           },
         },
         consultation: { select: { id: true, status: true } },
+        admission: {
+          select: {
+            admissionNumber: true,
+            status: true,
+            ward: { select: { name: true } },
+            bed: { select: { code: true } },
+          },
+        },
       },
     });
     if (active) {
+      // Inpatient stay: never auto-close; the patient is in (or waiting for) a bed.
+      if (
+        active.status === "WAITING_ADMISSION" ||
+        active.status === "ADMITTED"
+      ) {
+        const adm = active.admission;
+        const where =
+          adm?.ward && adm.bed
+            ? `${adm.ward.name}, Bed ${adm.bed.code}`
+            : "waiting for a bed";
+        throw new ConflictException(
+          `Patient is admitted (${adm?.admissionNumber ?? active.encounterNumber}, ${where}). Discharge the patient before starting a new visit.`,
+        );
+      }
       const unpaid = active.invoice ? invoiceDueNow(active.invoice) : 0;
       const paidOff = unpaid <= 0;
 
@@ -605,6 +632,10 @@ export class EncountersService {
     if (!encounter) throw new NotFoundException("Encounter not found");
     if (["COMPLETED", "CANCELLED"].includes(encounter.status))
       throw new ConflictException("Visit is already closed");
+    if (isInpatientStatus(encounter.status))
+      throw new ConflictException(
+        "This patient is admitted. Add the service on the inpatient bill - it is settled at discharge.",
+      );
 
     const elevated = actorRole === Role.ADMIN || actorRole === Role.CEO;
     const isDoctor = actorRole === Role.DOCTOR;
@@ -999,33 +1030,7 @@ export class EncountersService {
 
   /** Close a visit that still looks open but has nothing left to collect. */
   private async closePaidVisit(encounterId: string) {
-    const now = new Date();
-    await this.prisma.$transaction(async (tx) => {
-      const consultation = await tx.consultation.findFirst({
-        where: { encounterId, deletedAt: null },
-      });
-      if (consultation?.status === "DRAFT") {
-        await tx.consultation.update({
-          where: { id: consultation.id },
-          data: { status: "FINALIZED", finalizedAt: now },
-        });
-      }
-      await tx.encounter.update({
-        where: { id: encounterId },
-        data: {
-          status: "COMPLETED",
-          closedAt: now,
-          paymentReturnStation: null,
-        },
-      });
-      await tx.queueEntry.updateMany({
-        where: {
-          encounterId,
-          status: { in: ["WAITING", "CALLED", "IN_SERVICE"] },
-        },
-        data: { status: "COMPLETED", completedAt: now },
-      });
-    });
+    await this.prisma.$transaction((tx) => closeVisitTx(tx, encounterId));
   }
 
   private async ensureCashierQueue(
