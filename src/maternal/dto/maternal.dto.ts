@@ -52,10 +52,10 @@ export class UpsertObstetricHistoryDto {
   @IsOptional()
   @IsEnum(PreviousDeliveryMode)
   previousDelivery?: PreviousDeliveryMode;
-  @IsOptional() @IsBoolean() previousCs?: boolean;
-  @IsOptional() @IsBoolean() previousPph?: boolean;
-  @IsOptional() @IsBoolean() previousPetEclampsia?: boolean;
-  @IsOptional() @IsBoolean() stillbirth?: boolean;
+  @IsOptional() @IsBoolean() previousCs?: boolean | null;
+  @IsOptional() @IsBoolean() previousPph?: boolean | null;
+  @IsOptional() @IsBoolean() previousPetEclampsia?: boolean | null;
+  @IsOptional() @IsBoolean() stillbirth?: boolean | null;
   @IsOptional() @IsString() otherComplications?: string;
   @IsOptional() @IsString() bloodGroupRh?: string;
   @IsOptional() @IsString() hivStatus?: string;
@@ -87,8 +87,8 @@ export class CreateAncVisitDto {
   @IsOptional() @IsInt() @Min(40) @Max(250) fetalHeartRate?: number;
   @IsOptional() @IsEnum(FetalPresentation) fetalPresentation?: FetalPresentation;
   @IsOptional() @IsEnum(FetalMovement) fetalMovement?: FetalMovement;
-  @IsOptional() @IsBoolean() urineProtein?: boolean;
-  @IsOptional() @IsBoolean() urineGlucose?: boolean;
+  @IsOptional() @IsBoolean() urineProtein?: boolean | null;
+  @IsOptional() @IsBoolean() urineGlucose?: boolean | null;
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
@@ -182,8 +182,8 @@ export class NewbornDto {
   @IsOptional() @IsInt() @Min(0) @Max(10) apgar5?: number;
   @IsOptional() @IsInt() @Min(0) @Max(45) gaWeeks?: number;
   @IsOptional() @IsEnum(BabyStatus) status?: BabyStatus;
-  @IsOptional() @IsBoolean() resuscitation?: boolean;
-  @IsOptional() @IsBoolean() nicuAdmission?: boolean;
+  @IsOptional() @IsBoolean() resuscitation?: boolean | null;
+  @IsOptional() @IsBoolean() nicuAdmission?: boolean | null;
 }
 
 export class UpsertDeliverySummaryDto {
@@ -192,7 +192,7 @@ export class UpsertDeliverySummaryDto {
   @IsOptional() @IsString() csIndication?: string;
   @IsOptional() @IsEnum(DeliveryPlace) placeOfDelivery?: DeliveryPlace;
   @IsOptional() @IsEnum(FetalPresentation) presentation?: FetalPresentation;
-  @IsOptional() @IsBoolean() episiotomy?: boolean;
+  @IsOptional() @IsBoolean() episiotomy?: boolean | null;
   @IsOptional() @IsString() perinealTearDegree?: string;
   @IsOptional() @IsEnum(PlacentaStatus) placenta?: PlacentaStatus;
   @IsOptional()
@@ -201,8 +201,8 @@ export class UpsertDeliverySummaryDto {
   @IsOptional() @IsInt() @Min(0) estimatedBloodLossMl?: number;
   @IsOptional() @IsString() complications?: string;
   @IsOptional() @IsEnum(MaternalCondition) maternalCondition?: MaternalCondition;
-  @IsOptional() @IsBoolean() pph?: boolean;
-  @IsOptional() @IsBoolean() bloodTransfusion?: boolean;
+  @IsOptional() @IsBoolean() pph?: boolean | null;
+  @IsOptional() @IsBoolean() bloodTransfusion?: boolean | null;
   @IsOptional() @IsString() additionalIntervention?: string;
   @IsOptional() @IsInt() @Min(40) @Max(300) postDeliverySystolic?: number;
   @IsOptional() @IsInt() @Min(20) @Max(200) postDeliveryDiastolic?: number;
